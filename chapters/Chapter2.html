@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 2: Basic Content</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+<script>
+  function checkQuiz(form) {
+    var qNames  = ["one", "two", "three", "four", "five"];
+    var correct = [0, 2, 2, 1, 0];
+    var html = '<h2>Quick Quiz Results</h2>'
+      + '<p>Green = correct answer, red = incorrect.</p><hr>';
+    for (var i = 0; i < qNames.length; i++) {
+      var radios   = form[qNames[i]];
+      var selected = -1;
+      for (var j = 0; j < radios.length; j++) { if (radios[j].checked) selected = j; }
+      var ok  = (selected === correct[i]);
+      var cls = ok ? 'q-correct' : 'q-wrong';
+      html += '<div class="q-result ' + cls + '"><strong>'
+            + (ok ? '&#10003;' : '&#10007;') + ' Question ' + (i+1) + '</strong><br>'
+            + form['Q'+(i+1)].value + '<br><em>Correct answer: '
+            + form['A'+(i+1)].value + '</em></div><hr>';
+    }
+    html += '<button onclick="document.getElementById(\'quiz-modal\').style.display=\'none\'">Close</button>';
+    document.getElementById('quiz-modal-inner').innerHTML = html;
+    document.getElementById('quiz-modal').style.display = 'block';
+  }
+</script>
+
+  <div style="text-align:center">
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter2/Title.gif" alt="Chapter 2: Basic Content"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          Goals of this Chapter
+         </b>
+        
+        <p>
+        After completing this chapter, you should be able to insert all types of basic content into a document, including text, lists, and dividers.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Chapter Sections
+         </b>
+        
+        <p> 
+        The sections of Chapter Two are as follows:
+        <p>
+        <ul> 
+         <li><a href="#Section1">Section 2.1: Just the Basics</a>
+         <li><a href="#Section2">Section 2.2: Formatting Text</a>
+         <li><a href="#Section3">Section 2.3: Making Words Stand Out</a>
+         <li><a href="#Section4">Section 2.4: Lists</a>
+         <li><a href="#Section5">Section 2.5: The &lt;HR&gt; Tag</a>
+         <li><a href="#Section6">Section 2.6: Font Related Tags</a>
+         <li><a href="#Section7">Section 2.7: Quick Quiz</a>
+        </ul>
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section1"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter2/Section1.gif" alt="Section 2.1: Just the Basics"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Do you prefer to read a textbook with plain black text, or one with colorful text and headers? We are going to show you how to make a web page with color and excitement, one that stands out from the rest of the World Wide Web. In this chapter we will introduce you to the basics of HTML content.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="BRTag"></a>
+   <a name="CENTERTag"></a>
+   <a name="PTag"></a>
+   <a name="SPACERTag"></a>
+   <a name="Section2"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter2/Section2.gif" alt="Section 2.2: Formatting Text"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        There are four simple tags used to format text. The &lt;P&gt; is used to jump two lines down, the equivalent of hitting return twice on a word processor. The &lt;BR&gt; tag jumps one space down, the equivalent of hitting return once. The &lt;SPACER&gt; tag jumps down the number of pixels you define and can also move text to the right. Finally, the &lt;CENTER&gt; tag is used to center text or images. The &lt;P&gt;, &lt;BR&gt;, and &lt;SPACER&gt; tags are stand-alone tags; &lt;CENTER&gt; is not. Examples of each tag follow this paragraph.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          The &lt;P&gt; Tag
+         </b>
+        
+        <p>
+        An example of code using the &lt;P&gt; tag:
+        <p>
+        
+         <pre>Your first paragraph goes here...
+&lt;P&gt;
+Your second paragraph goes here...</pre>
+        
+        <p>
+        The result of the above code on the document.
+        <p>
+        
+         Your first paragraph goes here...
+         <p>
+         Your second paragraph goes here...
+        
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          The &lt;BR&gt; Tag
+         </b>
+        
+        <p>
+        An example of code using the &lt;BR&gt; tag:
+        <p>
+        
+         <pre>Your first paragraph goes here...
+&lt;BR&gt;
+Your second paragraph goes here...</pre>
+        
+        <p>
+        The result of the above code on the document.
+        <p>
+        
+         Your first paragraph goes here...
+         <br>
+         Your second paragraph goes here...
+        
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          The &lt;SPACER&gt; Tag
+         </b>
+        
+        <p>
+        An example of code using the &lt;SPACER&gt; tag:
+        <p>
+        
+         <pre>Your first paragraph goes here...
+&lt;SPACER TYPE=VERTICAL SIZE=50&gt;
+Your second paragraph goes here...
+&lt;P&gt;
+&lt;SPACER TYPE=HORIZONTAL SIZE=50&gt;
+Your third paragraph goes here...</pre>
+        
+        <p>
+        Take a minute to look over this code. You will see two examples of the &lt;SPACER&gt; tag, each with a different value for the TYPE attribute, one being VERTICAL and the other HORIZONTAL. As shown in the example below, VERTICAL will jump text down the number of pixels specified in the SIZE attribute. HORIZONTAL will indent it in the same distance. A &lt;P&gt; tag is used to separate the two examples.
+        <p>
+        
+         Your first paragraph goes here...
+         <div class="spacer-50"></div>
+         Your second paragraph goes here...
+         <p>
+         <div class="spacer-50"></div>
+         Your third paragraph goes here...
+        
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          The &lt;CENTER&gt; Tag
+         </b>
+        
+        <p>
+        An example of code using the &lt;CENTER&gt; tag:
+        <p>
+        
+         <pre>&lt;CENTER&gt;
+	Your paragraph goes here...
+&lt;/CENTER&gt;</pre>
+        
+        <p>
+        The result of the above code on the document.
+        <p>
+        
+         <div style="text-align:center">
+          Your paragraph goes here...
+         </div>
+        
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="BTag"></a>
+   <a name="BLINKTag"></a>
+   <a name="ITag"></a>
+   <a name="STRIKETag"></a>
+   <a name="UTag"></a>
+   <a name="Section3"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter2/Section3.gif" alt="Section 2.3: Making Words Stand Out"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Many HTML tags are dedicated to making words stand out. Each of the following tags will affect the document in a different way.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          The &lt;B&gt; Tag
+         </b>
+        
+        <p>
+        The &lt;B&gt; tag is used to make included text bold.
+        <p>
+        
+         <pre>&lt;B&gt;
+	This text is bold.
+&lt;/B&gt;</pre>
+        
+        <p>
+        The result of the above code on the document.
+        <p>
+        
+         <b>
+          This text is bold.
+         </b>
+        
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          The &lt;I&gt; Tag
+         </b>
+        
+        <p>
+        The &lt;I&gt; tag is used to make included text italic.
+        <p>
+        
+         <pre>&lt;I&gt;
+	This text is italic.
+&lt;/I&gt;</pre>
+        
+        <p>
+        The result of the above code on the document.
+        <p>
+        
+         <i>
+          This text is italic.
+         </i>
+        
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          The &lt;U&gt; Tag
+         </b>
+        
+        <p>
+        The &lt;U&gt; tag is used to make included text underlined.
+        <p>
+        
+         <pre>&lt;U&gt;
+	This text is underlined.
+&lt;/U&gt;</pre>
+        
+        <p>
+        The result of the above code on the document.
+        <p>
+        
+         <u>
+          This text is underlined.
+         </u>
+        
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          The &lt;STRIKE&gt; Tag
+         </b>
+        
+        <p>
+        The &lt;STRIKE&gt; tag is used to strike out included text.
+        <p>
+        
+         <pre>&lt;STRIKE&gt;
+	This text is struck out.
+&lt;/STRIKE&gt;</pre>
+        
+        <p>
+        The result of the above code on the document.
+        <p>
+        
+         <strike>
+          This text is struck out.
+         </strike>
+        
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          The &lt;BLINK&gt; Tag
+         </b>
+        
+        <p>
+        The &lt;BLINK&gt; tag is used to make included text blink.
+        <p>
+        
+         <pre>&lt;BLINK&gt;
+	This text is blinking.
+&lt;/BLINK&gt;</pre>
+        
+        <p>
+        The result of the above code on the document.
+        <p>
+        
+         <blink>
+          This text is blinking.
+         </blink>
+        
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="LITag"></a>
+   <a name="OLTag"></a>
+   <a name="ULTag"></a>
+   <a name="Section4"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter2/Section4.gif" alt="Section 2.4: Lists"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Lists are used to display multiple items in an orderly fashion. There are two main kinds of lists, unordered lists and ordered lists.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Unordered Lists
+         </b>
+        
+        <p>
+        This kind of list puts bullets next to each list item. The following is an example of an unordered list.
+        <p>
+        
+         <ul>
+          <li>Item One
+          <li>Item Two
+          <li>Item Three
+         </ul>
+        
+        <p>
+        This code is used to insert an unordered list into the document.
+        <p>
+        <p>
+        
+         <pre>&lt;UL&gt;
+	&lt;LI&gt;Item One
+	&lt;LI&gt;Item Two
+	&lt;LI&gt;Item Three
+&lt;/UL&gt;</pre>
+        
+        <p>
+        The &lt;UL&gt; tag defines the unordered list and each &lt;LI&gt; tag defines a list item.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Ordered Lists
+         </b>
+        
+        <p>
+        This kind of list puts numbers next to each list item. The following is an example of an ordered list.
+        <p>
+        
+         <ol>
+          <li>Item One
+          <li>Item Two
+          <li>Item Three
+         </ol>
+        
+        <p>
+        This code is used to insert an ordered list into the document.
+        <p>
+        
+         <pre>&lt;OL&gt;
+	&lt;LI&gt;Item One
+	&lt;LI&gt;Item Two
+	&lt;LI&gt;Item Three
+&lt;/OL&gt;</pre>
+        
+        <p>
+        The &lt;OL&gt; tag defines the ordered list and each &lt;LI&gt; tag defines a list item.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Nested Lists
+         </b>
+        
+        <p>
+        It is also possible to nest lists. The following is an example of a nested, unordered list.
+        <p>
+        
+         <ul>
+          <li>Item One
+          <ul>
+           <li>Sub Item One
+           <li>Sub Item Two
+           <ul>
+            <li>Sub, Sub Item One
+           </ul>
+          </ul>
+          <li>Item Two
+          <li>Item Three
+         </ul>
+        
+        <p>
+        This code is used to insert a nested, unordered list into the document.
+        <p>
+        <p>
+        
+         <pre>&lt;UL&gt;
+	&lt;LI&gt;Item One
+	&lt;UL&gt;
+		&lt;LI&gt;Sub Item One
+		&lt;LI&gt;Sub Item Two
+		&lt;UL&gt;
+			&lt;LI&gt;Sub, Sub Item One
+		&lt;/UL&gt;
+	&lt;/UL&gt;
+	&lt;LI&gt;Item Two
+	&lt;LI&gt;Item Three
+&lt;/UL&gt;</pre>
+        
+        <p>
+        It is possible to nest ordered lists the same way as unordered ones, and it is also possible to mix ordered and unordered lists in a single nested list.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="HRTag"></a>
+   <a name="Section5"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter2/Section5.gif" alt="Section 2.5: The <HR> Tag"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The &lt;HR&gt; tag is used to make lines, or horizontal rules. It is a stand-alone tag. The &lt;HR&gt; tag as it is, with no flags or attributes, looks like this:
+        <p>
+        <hr>
+        <p>
+        The &lt;HR&gt; tag does have a variety of flags and attributes. First, the NOSHADE flag makes the line solid.
+        <p>
+        <hr>
+        <p>
+        The SIZE attribute defines the thickness of the line in pixels. &lt;HR SIZE=5&gt; would look like this:
+        <p>
+        <hr size="5">
+        <p>
+        The WIDTH attribute defines the width of the line in either pixels or percent. For example, &lt;HR WIDTH=100&gt; would look like this:
+        <p>
+        <hr width="100">
+        <p>
+        &lt;HR WIDTH=50%&gt; would look like this:
+        <p>
+        <hr width="50%">
+        <p>
+        One space is always skipped after a line is defined.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="FONTTag"></a>
+   <a name="BASEFONTTag"></a>
+   <a name="Section6"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter2/Section6.gif" alt="Section 2.6: Font Related Tags"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The &lt;FONT&gt; tag is used to define three things related to the appearance of text, but does not do anything by itself. First, with the attribute SIZE, the &lt;FONT&gt; tag can alter the size of the included text.
+        <p>
+        
+         <pre>&lt;FONT SIZE=5&gt;
+	Size five text...
+&lt;/FONT&gt;</pre>
+        
+        <p>
+        The above code will produce this.
+        <p>
+        
+         Size five text...
+        
+        <p>
+        The sizes range from 1 to 7, and 3 is the default.
+        <p>
+        The next thing that the &lt;FONT&gt; tag can do is change the actual font of the text. It does this with the FACE attribute.
+        <p>
+        
+         <pre>&lt;FONT FACE="TIMES"&gt;
+	Times font text...
+&lt;/FONT&gt;</pre>
+        
+        <p>
+        The above code will produce this.
+        <p>
+        
+         Times font text...
+        
+        <p>
+        Be careful here, because the user must have the selected font installed on their system in order for the FACE attribute to work. Most people have the fonts Times, Arial, and Courier installed on their computers.
+        <p>
+        Lastly, there's the COLOR attribute. This attribute uses number strings called hex triplets. These will be explained later, in Chapter Four.
+        <p>
+        Finishing this section, there is the &lt;BASEFONT&gt; tag. This tag is located in the &lt;HEAD&gt;. The only thing it can do is set the default font size with the SIZE attribute. &lt;BASEFONT&gt; is a stand-alone tag.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section7"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter2/Section7.gif" alt="Section 2.7: Quick Quiz"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        <form>
+         Try to answer the following questions without looking back at the chapter.
+         <p>
+         <hr>
+         <p> 
+         Question 1: What do the &lt;P&gt; and &lt;BR&gt; tags have in common?
+         <input type="HIDDEN" name="Q1" value="What do the P and BR tags have in common?">
+         <input type="HIDDEN" name="A1" value="They both format text.">
+         <p>
+         <input type="radio" name="one" onclick="0" value="1">They both format text.
+         <br>
+         <input type="radio" name="one" onclick="0" value="2">They both help create lists.
+         <br>
+         <input type="radio" name="one" onclick="0" value="3">They have nothing in common.
+         <p>
+         <hr>
+         <p> 
+         Question 2: Which tag is used to underline text?
+         <input type="HIDDEN" name="Q2" value="Which tag is used to underline text?">
+         <input type="HIDDEN" name="A2" value="The U tag.">
+         <p>
+         <input type="radio" name="two" onclick="0" value="1">The &lt;UNDERLINE&gt; tag.
+         <br>
+         <input type="radio" name="two" onclick="0" value="2">The &lt;LINE&gt; tag.
+         <br>
+         <input type="radio" name="two" onclick="0" value="3">The &lt;U&gt; tag.
+         <p>
+         <hr>
+         <p> 
+         Question 3: What kind of tag is &lt;LI&gt;?
+         <input type="HIDDEN" name="Q3" value="What kind of tag is LI?">
+         <input type="HIDDEN" name="A3" value="A stand-alone tag.">
+         <p>
+         <input type="radio" name="three" onclick="0" value="1">A tag set.
+         <br>
+         <input type="radio" name="three" onclick="0" value="2">A formal tag.
+         <br>
+         <input type="radio" name="three" onclick="0" value="3">A stand-alone tag.
+         <p>
+         <hr>
+         <p> 
+         Question 4: What tag produces a divider?
+         <input type="HIDDEN" name="Q4" value="What tag produces a divider?">
+         <input type="HIDDEN" name="A4" value="A HR tag.">
+         <p>
+         <input type="radio" name="four" onclick="0" value="1">A &lt;DIVIDER&gt; tag.
+         <br>
+         <input type="radio" name="four" onclick="0" value="2">A &lt;HR&gt; tag.
+         <br>
+         <input type="radio" name="four" onclick="0" value="3">A &lt;LINE&gt; tag.
+         <p>
+         <hr>
+         <p> 
+         Question 5: Where is the BASEFONT tag located?
+         <input type="HIDDEN" name="Q5" value="Where is the BASEFONT tag located?">
+         <input type="HIDDEN" name="A5" value="In the HEAD.">
+         <p>
+         <input type="radio" name="five" onclick="0" value="1">In the &lt;HEAD&gt;.
+         <br>
+         <input type="radio" name="five" onclick="0" value="2">In the &lt;BODY&gt;.
+         <br>
+         <input type="radio" name="five" onclick="0" value="3">In the &lt;FONT&gt;.
+         <p>
+         <hr>
+         <p> 
+         Now that you have completed the Quick Quiz, please press the Submit button to see your results. If you would like to restart the Quick Quiz, press the Clear button. If nothing happens when the Submit button is pressed, your browser does not support JavaScript. In this case, you should click <a href="Answers2.html">here</a> for the answers.
+         <p>
+         <input type="BUTTON" value="Submit" onclick="checkQuiz(this.form)">
+         <input type="RESET" value="Clear">
+        </form>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Please click the Next Chapter button below to advance to the next chapter.
+       <blockquote>
+       <div class="spacer-15"></div>
+       <div style="text-align:center">
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+         <tr>
+          <td>
+           <a href="Chapter3.html">
+            <img src="../media/buttons/NextChapter.gif" alt="Next Chapter"></a></td>
+         </tr>
+        </table>
+       </div>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

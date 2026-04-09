@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Game</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+
+  <div style="text-align:center">
+   <img src="../media/headers/Features.jpg" alt="Features">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/JavaGame.gif" alt="Java Game"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          About Java Game
+         </b>
+        
+        <p>
+        Below is the Java Game: a Rubik's cube. Instructions are next to the the applet. This Java cube was made by Karl H&ouml;rnell. Press the Back button on your browser to return to the previous page.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          What is Java?
+         </b>
+        
+        <p>
+        Java is a programming language, very different from HTML, that can be used to make applets on web pages. These applets are small computer programs that are executed when a user visits a page. This applet is a Rubik's cube. You can read more about Java in
+        <a href="../chapters/Chapter10.html#Section3">
+         Chapter Ten.
+        </a>
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Rubik's Cube Instructions
+         </b>
+        
+        <p>
+        Move the cube around by clicking on a center square and then dragging the mouse. To rotate side panels, click a corner square and drag. Scramble the cube by pressing "s". Restore it by pressing "r".
+        <p>
+        <br>
+        <applet code="rubik.class" codebase="." width="120" length="120">
+         <param name="bgcolor" value="223344">
+        </applet>
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

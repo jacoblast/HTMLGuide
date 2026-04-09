@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Map</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+
+  <div style="text-align:center">
+   <img src="media/headers/SiteMap.jpg" alt="Site Map">
+   <img src="media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="media/bars/SiteMap.gif" alt="Site Map"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <img src="media/SiteMap.jpg" usemap="#SiteMap">
+      
+     </td>
+    </tr>
+   </table>
+  </div>
+  <map name="SiteMap">
+   <area shape="rect" coords="410,33,527,44" href="HTMLGuideHome.html">
+   <area shape="rect" coords="460,48,527,59" href="NewUsers.html">
+   <area shape="rect" coords="426,63,526,74" href="ReturningUsers.html">
+   <area shape="rect" coords="417,79,527,88" href="TableOfContents.html">
+   <area shape="rect" coords="474,93,526,104" href="Features.html">
+   <area shape="rect" coords="474,108,527,121" href="SiteMap.html">
+   <area shape="rect" coords="464,250,526,265" href="features/QuickTag.html">
+   <area shape="rect" coords="434,266,526,280" href="gather/LinkExchange.html">
+   <area shape="rect" coords="415,281,525,293" href="features/DiscussionBoard.html">
+   <area shape="rect" coords="456,296,526,307" href="features/JavaGame.html">
+   <area shape="rect" coords="492,311,526,322" href="features/Links.html">
+   <area shape="rect" coords="459,326,525,338" href="features/Comments.html">
+   <area shape="rect" coords="482,341,524,353" href="features/Credits.html">
+   <area shape="rect" coords="393,449,526,460" href="chapters/Chapter1.html">
+   <area shape="rect" coords="438,464,527,475" href="chapters/Chapter2.html">
+   <area shape="rect" coords="481,479,525,492" href="chapters/Chapter3.html">
+   <area shape="rect" coords="492,494,526,505" href="chapters/Chapter4.html">
+   <area shape="rect" coords="362,510,526,520" href="chapters/Chapter5.html">
+   <area shape="rect" coords="486,525,525,535" href="chapters/Chapter6.html">
+   <area shape="rect" coords="479,540,525,550" href="chapters/Chapter7.html">
+   <area shape="rect" coords="487,555,525,565" href="chapters/Chapter8.html">
+   <area shape="rect" coords="374,569,526,583" href="chapters/Chapter9.html">
+   <area shape="rect" coords="438,585,526,597" href="chapters/Chapter10.html">
+  </map>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

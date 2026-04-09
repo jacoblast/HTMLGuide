@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CD Zone: Browse</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    body { background-color: #000000; color: #CFEFF4; }
+    a:link, a:visited { color: #6D8D90; }
+    a:active { color: #8FAFB0; }
+    .page-center { display: block; }
+    blockquote { margin: 0 40px; }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+<frameset rows="135,*">
+  <frame src="https://wayback.archive-it.org/3635/20130712160342fw_/http://library.thinkquest.org/10127/examples/example2/Title.html" name="Title" noresize scrolling="NO">
+  <frameset cols="20%,*">
+   <frame src="https://wayback.archive-it.org/3635/20130712160342fw_/http://library.thinkquest.org/10127/examples/example2/CDList.html" name="List" marginheight="20" marginwidth="20" noresize>
+   <frame src="https://wayback.archive-it.org/3635/20130712160342fw_/http://library.thinkquest.org/10127/examples/example2/Display.html" name="Display" marginheight="20" marginwidth="20" noresize>
+  </frameset>
+  <noframes>
+    <table width="100%" height="100%">
+     <tr>
+      <td align="CENTER" valign="MIDDLE">
+       
+        <b>
+         This page requires a frames-capable browser.
+        </b>
+       
+      </td>
+     </tr>
+    </table>
+  </noframes>
+ </frameset>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

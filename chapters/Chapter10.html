@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 10: Beyond HTML</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+
+  <div style="text-align:center">
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter10/Title.gif" alt="Chapter 10: Beyond HTML"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          Goals of this Chapter
+         </b>
+        
+        <p>
+        After completing this chapter, you should have an understanding of web languages, and other non-HTML features.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Chapter Sections
+         </b>
+        
+        <p> 
+        The sections of Chapter Ten are as follows:
+        <p>
+        <ul> 
+         <li><a href="#Section1">Section 10.1: What's Next?</a>
+         <li><a href="#Section2">Section 10.2: JavaScript</a>
+         <li><a href="#Section3">Section 10.3: Java</a>
+         <li><a href="#Section4">Section 10.4: Common Gateway Interface</a>
+         <li><a href="#Section5">Section 10.5: Cookies</a>
+        </ul>
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section1"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter10/Section1.gif" alt="Section 10.1: What's Next?"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        HTML is a great, open-ended computer language, but there are some aspects of web pages that you cannot do with it. That is where the rest comes in, everything beyond HTML. Do not start worrying, this tutorial is not actually going to take you into the codey depths of all these other languages. We are simply going to introduce you to them, show you what they can do and what they are good for. We will also give you some good links to places where you can learn these things.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section2"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter10/Section2.gif" alt="Section 10.2: JavaScript"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        JavaScript is probably the second most used language on the web. Unlike HTML, it cannot be used alone to create web pages. Rather, it is embedded within HTML for specific tasks, such as inserting the time or date into a page, or changing an image when the user puts their cursor over it. Things like this can spice up a site nicely.
+        <p>
+        JavaScript is used in the form of a script. The script is contained between the two HTML tags, &lt;SCRIPT&gt; and &lt;/SCRIPT&gt;. Rather than teach you JavaScript in this tutorial, we have found another, previously written tutorial for you to read, if you are interested. The
+        <a href="http://home.netscape.com/eng/mozilla/2.0/handbook/javascript/index.html">
+         Netscape JavaScript tutorial
+        </a>
+        can be reached from this page.
+        <p>
+        It is important to note that not everyone's browser supports JavaScript. If you write a script, make sure that you provide alternate content.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section3"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter10/Section3.gif" alt="Section 10.3: Java"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The Java language is a lot like JavaScript, except that it has many more advanced features. One of these is its ability to create miniature application programs. The mini applications are cutely named applets. They are also embedded into a page using the &lt;APPLET&gt; and &lt;/APPLET&gt; tags. An example of a Java applet is our Java Game feature page, here on this site. The link is 
+        <a href="../features/JavaGame.html">
+         here.
+        </a>
+        Also, like JavaScript, not everyone's browser supports Java, so provide alternate content. To learn more about Java, try this
+        <a href="http://java.sun.com/docs/books/tutorial/">
+         tutorial.
+        </a>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section4"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter10/Section4.gif" alt="Section 10.4: Common Gateway Interface"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Common Gateway Interface, or CGI, is a technology that is used for a wide variety of things, from hit counters to comment forms. Many people mistakenly think that CGI is a programming language. CGI can be written in a variety of languages, the most popular being perl. Without a doubt, you have used a CGI script if you have ever filled out a form, signed a guest book, or accessed a page with a hit counter on the web.
+        <p>
+        CGI is usually called from an HTML page. The most common way is in the form tag. On this site you can see a CGI script in action. Check out our 
+        <a href="../features/Comments.html">
+         comments form.
+        </a>
+        This form calls the CGI script FormMail.cgi. The browser will send whatever you type into the fields on the form to the CGI script. The script will then format it nicely, and e-mail it to us. For more CGI information, click
+        <a href="http://hoohoo.ncsa.uiuc.edu/cgi/">
+         here.
+        </a>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section5"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter10/Section5.gif" alt="Section 10.5: Cookies"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Cookies are one of the coolest, most useful, and most popular techniques in use on the web today. With them, webmasters can keep track of which parts of a site people visit most often, store user preferences on how the site is displayed, and more.
+        <p>
+        Cookies work like this. When you request a web page from a server, the server sends the web page back to you. The server can also send an extra piece of information, a cookie, that is written to a special file on your hard drive. Next, when your browser receives that piece of info, it writes the information to a special file on your hard drive. When you go to back to the page that set the cookie, your browser sends the information in the cookie to the web server, which can then modify the next page it sends to your browser.
+        <p>
+        If you are interested in adding cookies to your own web page, check out
+        <a href="http://home.netscape.com/newsref/std/cookie_spec.html">
+         this
+        </a>
+        site.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/ExamplePage.gif" alt="Example Page"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The Example button below will take you to an example page. This mini site demonstrates all the concepts learned in the tutorial chapters. This site is designed to be a CD store business page. Please look through it to see how all the aspects of HTML are brought together.
+        <p>
+        We encourage you to view the document code by selecting Document Source from the View menu. Keep in mind that this is not a real site and we have kept it very simple in order to show the HTML techniques as well as possible.
+       <blockquote>
+       <div class="spacer-15"></div>
+       <div style="text-align:center">
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+         <tr>
+          <td>
+           <a href="../examples/example2/index.html" target="_blank">
+            <img src="../media/buttons/Example.gif" alt="Example"></a></td>
+         </tr>
+        </table>
+       </div>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Due to the nature of this chapter, there is no Quick Quiz. This is the last chapter. Please press the Continue button below to advance to the finish page.
+       <blockquote>
+       <div class="spacer-15"></div>
+       <div style="text-align:center">
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+         <tr>
+          <td>
+           <a href="Finish.html">
+            <img src="../media/buttons/Continue.gif" alt="Continue"></a></td>
+         </tr>
+        </table>
+       </div>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

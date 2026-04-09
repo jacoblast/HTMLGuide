@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 8: Forms</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+<script>
+  function checkQuiz(form) {
+    var qNames  = ["one", "two", "three", "four", "five"];
+    var correct = [0, 0, 0, 1, 1];
+    var html = '<h2>Quick Quiz Results</h2>'
+      + '<p>Green = correct answer, red = incorrect.</p><hr>';
+    for (var i = 0; i < qNames.length; i++) {
+      var radios   = form[qNames[i]];
+      var selected = -1;
+      for (var j = 0; j < radios.length; j++) { if (radios[j].checked) selected = j; }
+      var ok  = (selected === correct[i]);
+      var cls = ok ? 'q-correct' : 'q-wrong';
+      html += '<div class="q-result ' + cls + '"><strong>'
+            + (ok ? '&#10003;' : '&#10007;') + ' Question ' + (i+1) + '</strong><br>'
+            + form['Q'+(i+1)].value + '<br><em>Correct answer: '
+            + form['A'+(i+1)].value + '</em></div><hr>';
+    }
+    html += '<button onclick="document.getElementById(\'quiz-modal\').style.display=\'none\'">Close</button>';
+    document.getElementById('quiz-modal-inner').innerHTML = html;
+    document.getElementById('quiz-modal').style.display = 'block';
+  }
+</script>
+
+
+ 
+
+  <div style="text-align:center">
+
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+
+   <map name="NavigationBar">
+
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+
+   </map>
+
+   <div class="spacer-25"></div>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Title.gif" alt="Chapter 8: Forms"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        
+
+         <b>
+
+          Goals of this Chapter
+
+         </b>
+
+        
+
+        <p>
+
+        After completing this chapter, you should be able to create an e-mail or comments form, a survey, or an ordering sheet.
+
+        <p>
+
+        <hr>
+
+        <p>
+
+        
+
+         <b>
+
+          Chapter Sections
+
+         </b>
+
+        
+
+        <p> 
+
+        The sections of Chapter Eight are as follows:
+
+        <p>
+
+        <ul> 
+
+         <li><a href="#Section1">Section 8.1: Form Uses</a>
+
+         <li><a href="#Section2">Section 8.2: The &lt;FORM&gt; Tag</a>
+
+         <li><a href="#Section3">Section 8.3: Text Entry</a>
+
+         <li><a href="#Section4">Section 8.4: Password Entry</a>
+
+         <li><a href="#Section5">Section 8.5: Hidden Text</a>
+
+         <li><a href="#Section6">Section 8.6: Text Area</a>
+
+         <li><a href="#Section7">Section 8.7: Pull Down Menu</a>
+
+         <li><a href="#Section8">Section 8.8: Scrolling Menu</a>
+
+         <li><a href="#Section9">Section 8.9: Check Boxes</a>
+
+         <li><a href="#Section10">Section 8.10: Radio Buttons</a>
+
+         <li><a href="#Section11">Section 8.11: Buttons</a>
+
+         <li><a href="#Section12">Section 8.12: Quick Quiz</a>
+
+        </ul>
+
+       </blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section1"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section1.gif" alt="Section 8.1: Form Uses"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Forms can be used in many ways on the World Wide Web. For example, to conduct a survey, to gather comments, or to order a product. The possibilities are endless. In this chapter you will learn how to do all that, and more, with forms.
+
+       </blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="FORMTag"></a>
+
+   <a name="Section2"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section2.gif" alt="Section 8.2: The <FORM> Tag"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        A form is defined with the &lt;FORM&gt; tag. The &lt;FORM&gt; tag is a tag set and requires a closing tag.
+
+        <p>
+
+        
+
+         <pre>&lt;FORM&gt;
+
+&lt;/FORM&gt;</pre>
+
+        
+
+        <p>
+
+        There are two required attributes in the &lt;FORM&gt; tag, METHOD and ACTION. METHOD defines how the form information is dealt with. METHOD should normally have the value of POST. ACTION defines what happens after the form has been submitted. In your case, the value of ACTION should usually be mailto: followed by your e-mail address. For example, the opening form tag might look something like this:
+
+        <p>
+
+        
+
+         <pre>&lt;FORM METHOD=POST ACTION="mailto:your.email.address"&gt;
+
+&lt;/FORM&gt;</pre>
+
+        
+
+        <p>
+
+        The actual form content and fields go inside the &lt;FORM&gt; tag.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="INPUTTag"></a>
+
+   <a name="Section3"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section3.gif" alt="Section 8.3: Text Entry"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Text entry is used to get a word, phrase, or number from a user. It can be used for somebody's name, e-mail address, or phone number. To create a text entry line, use the following code inside the &lt;FORM&gt; tag.
+
+        <p>
+
+        
+
+         <pre>&lt;INPUT TYPE="text" NAME="UserName" VALUE="Enter your name."
+
+SIZE=40 MAXLENGTH=30&gt;
+
+&lt;/INPUT&gt;</pre>
+
+        
+
+        <p>
+
+        The above code will produce this text entry line:
+
+        <p>
+
+        <form method="POST" action="NO">
+
+         <input type="text" name="UserName" value="Enter your name." size="40" maxlength="30">
+
+        </form>
+
+        <p>
+
+        The TYPE attribute defines the text entry line. The NAME attribute defines the name of the text entry line. The VALUE attribute defines any text that will appear in the text entry line. The SIZE attribute defines the size of the text entry line. The MAXLENGTH attribute defines the maximum number of characters that a user can input.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section4"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section4.gif" alt="Section 8.4: Password Entry"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Password entry is used to hide a word while somebody is typing it in, by replacing all entered characters with a star or dot. To create a password entry line, use the following code in the &lt;FORM&gt; tag.
+
+        <p>
+
+        
+
+         <pre>&lt;INPUT TYPE="password" NAME="UserPassword" VALUE="password"
+
+SIZE=40 MAXLENGTH=30&gt;
+
+&lt;/INPUT&gt;</pre>
+
+        
+
+        <p>
+
+        The above code will produce this password entry line:
+
+        <p>
+
+        <form method="POST" action="NO">
+
+         <input type="password" name="UserPassword" value="password" size="40" maxlength="30">
+
+        </form>
+
+        <p>
+
+        The TYPE attribute defines the password entry line. The NAME attribute defines the name of the password entry line.
+
+The SIZE attribute defines the size of the password line. The MAXLENGTH attribute defines the maximum number of characters that a user can input.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section5"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section5.gif" alt="Section 8.5: Hidden Text"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        The hidden text option is used to transmit information that the user cannot see. Hidden text can be used to define the subject of the form. To create hidden text, use the following code in the &lt;FORM&gt; tag.
+
+        <p>
+
+        
+
+         <pre>&lt;INPUT TYPE="hidden" NAME="HiddenText" VALUE="Secret
+
+information."&gt;
+
+&lt;/INPUT&gt;</pre>
+
+        
+
+        <p>
+
+        The above code will produce this hidden text. You should not see anything.
+
+        <p>
+
+        <form method="POST" action="NO">
+
+         <input type="hidden" name="HiddenText" value="Secret information.">
+
+        </form>
+
+        <p>
+
+        The TYPE attribute defines the hidden text. The NAME attribute defines the name of the hidden text. The VALUE attribute defines the text to be hidden.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="TEXTAREATag"></a>
+
+   <a name="Section6"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section6.gif" alt="Section 8.6: Text Area"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        A text area is used for gathering larger amounts of text information. A text area does not use the &lt;INPUT&gt; tag, but the &lt;TEXTAREA&gt; tag, which is a tag set. To create a text area, use the following code in the &lt;FORM&gt; tag.
+
+        <p>
+
+        
+
+         <pre>&lt;TEXTAREA NAME="TextArea" ROWS=3 COLS=40&gt;
+
+	Displayed text in the text area.
+
+&lt;/TEXTAREA&gt;</pre>
+
+        
+
+        <p>
+
+        The above code will produce this text area.
+
+        <p>
+
+        <form method="POST" action="NO">
+
+         <textarea name="TextArea" rows="3" cols="40">Displayed text in the text area.</textarea>
+
+        </form>
+
+        <p>
+
+        The NAME attribute defines the name of the text area. The ROWS attribute defines the number of rows. The COLS attribute defines the number of columns.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="OPTIONTag"></a>
+
+   <a name="SELECTTag"></a>
+
+   <a name="Section7"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section7.gif" alt="Section 8.7: Pull Down Menu"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        The pull down menu is used when you want the user to choose one option out of a few. Keep in mind that the user will only be able to pick one option. To create a pull down menu, use the following code in the &lt;FORM&gt; tag.
+
+        <p>
+
+        
+
+         <pre>&lt;SELECT NAME="FavoriteFood"&gt;
+
+	&lt;OPTION SELECTED&gt;Favorite food...
+
+	&lt;OPTION&gt;American
+
+	&lt;OPTION VALUE="Asian"&gt;Chinese and Japanese
+
+	&lt;OPTION&gt;Mexican
+
+	&lt;OPTION&gt;Mongolian
+
+&lt;/SELECT&gt;</pre>
+
+        
+
+        <p>
+
+        The above code will produce this pull down menu.
+
+        <p>
+
+        <form method="POST" action="NO">
+
+         <select name="FavoriteFood">
+
+          <option selected>Favorite food...
+
+          <option>American
+
+          <option value="Asian">Chinese and Japanese
+
+          <option>Mexican
+
+          <option>Mongolian
+
+         </select>
+
+        </form>
+
+        <p>
+
+        The NAME attribute defines the name of the pull down menu. The VALUE attribute, used in the &lt;OPTION&gt; tag, defines the absolute value of the option. If no value is defined, the written choice will be used as the value. The SELECTED flag, used in the &lt;OPTION&gt; tag, defines which choice will be pre-selected when the user arrives at the site. If this tag is not used, the first choice will be selected.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section8"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section8.gif" alt="Section 8.8: Scrolling Menu"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        The scrolling menu is used when you want users to be able to pick more than one choice out of a few. They will be able to scroll down in the menu. To create a scrolling menu, use the following code in the &lt;FORM&gt; tag.
+
+        <p>
+
+        
+
+         <pre>&lt;SELECT NAME="FavoriteFood" MULTIPLE SIZE=3&gt;
+
+	&lt;OPTION SELECTED&gt;Favorite food...
+
+	&lt;OPTION&gt;American
+
+	&lt;OPTION VALUE="Asian"&gt;Chinese and Japanese
+
+	&lt;OPTION&gt;Mexican
+
+	&lt;OPTION&gt;Mongolian
+
+&lt;/SELECT&gt;</pre>
+
+        
+
+        <p>
+
+        The above code will produce this scrolling menu.
+
+        <p>
+
+        <form method="POST" action="NO">
+
+         <select name="FavoriteFood" multiple size="3">
+
+          <option selected>Favorite food...
+
+          <option>American
+
+          <option value="Asian">Chinese and Japanese
+
+          <option>Mexican
+
+          <option>Mongolian
+
+         </select>
+
+        </form>
+
+        <p>
+
+        The NAME attribute defines the name of the scrolling menu. The MULTIPLE flag defines the option of being able to select more than one option at once. The SIZE attribute defines the number of lines in the scrolling menu. The VALUE attribute, used in the &lt;OPTION&gt; tag, defines the absolute value of the option. If no value is defined, the option name will be used as the value. The SELECTED flag, used in the &lt;OPTION&gt; tag, defines which choice will be pre selected. If this tag is not used, the first option will be selected.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section9"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section9.gif" alt="Section 8.9: Check Box"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Check boxes are used to collect a yes or no response from the user. To create check boxes, use the following code in the &gt;FORM&lt; tag.
+
+        <p>
+
+        
+
+         <pre>&lt;INPUT TYPE="checkbox" NAME="CheckboxOne" CHECKED&gt;Check
+
+box 1.
+
+&lt;P&gt;
+
+&lt;INPUT TYPE="checkbox" NAME="CheckboxTwo"&gt;Check box 2.</pre>
+
+        
+
+        <p>
+
+        The above code will produce these check boxes.
+
+        <p>
+
+        <form method="POST" action="NO">
+
+         <input type="checkbox" name="CheckboxOne" checked>Check box 1.
+
+         <p>
+
+         <input type="checkbox" name="CheckboxTwo">Check box 2.
+
+        </form>
+
+        <p>
+
+        The TYPE attribute defines the check box. The NAME attribute defines the name of the check box. The CHECKED flag defines the option of having the box pre-checked.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section10"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section10.gif" alt="Section 8.10: Radio Buttons"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Radio buttons are much like check boxes. The difference is that only one may be selected per group. To create a group of radio buttons, use the following code in the &lt;FORM&gt; tag.
+
+        <p>
+
+        
+
+         <pre>&lt;INPUT TYPE="radio" NAME="RadioGroup" VALUE="OptionOne"
+
+CHECKED&gt;Option 1
+
+&lt;P&gt;
+
+&lt;INPUT TYPE="radio" NAME="RadioGroup" VALUE="OptionTwo"&gt;
+
+Option 2
+
+&lt;P&gt;
+
+&lt;INPUT TYPE="radio" NAME="RadioGroup" VALUE="OptionThree"&gt;
+
+Option 3</pre>
+
+        
+
+        <p>
+
+        The above code will produce these radio buttons.
+
+        <p>
+
+        <form method="POST" action="NO">
+
+         <input type="radio" name="RadioGroup" value="OptionOne" checked>Option 1
+
+         <p>
+
+         <input type="radio" name="RadioGroup" value="OptionTwo">Option 2
+
+         <p>
+
+         <input type="radio" name="RadioGroup" value="OptionThree">Option 3
+
+        </form>
+
+        <p>
+
+        The TYPE attribute defines the radio button. The NAME attribute defines the name of the group of radio buttons. The VALUE attribute defines the name of the individual radio button. In order for all three buttons to be grouped, the NAME attribute must be the same. The VALUEs distinguish the individual radio buttons. The CHECKED flag defines the option of having the button pre-checked.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section11"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section11.gif" alt="Section 8.11: Buttons"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Buttons are used either to submit a form or to clear all fields. When the user presses the Submit button the form content is e-mailed to the address specified in the ACTION attribute in the opening &lt;FORM&gt; tag. To create these buttons, use the following code in the &lt;FORM&gt; tag.
+
+        <p>
+
+        
+
+         <pre>&lt;INPUT TYPE="submit" VALUE="Submit"&gt;
+
+&lt;INPUT TYPE="reset" VALUE="Clear"&gt;</pre>
+
+        
+
+        <p>
+
+        The above code will produce these buttons.
+
+        <p>
+
+        <form method="POST" action="Chapter8.html">
+
+         <input type="submit" value="Submit">
+
+         <input type="reset" value="Clear"> 
+
+        </form>
+
+        <p>
+
+        The VALUE attribute defines the text on each button. Without the value attribute, the Submit and Reset buttons read "Submit Query" and "Reset" respectively.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section12"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter8/Section12.gif" alt="Section 8.12: Quick Quiz"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        <form>
+
+         Try to answer the following questions without looking back at the chapter.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 1: What values can the METHOD attribute have?
+
+         <input type="HIDDEN" name="Q1" value="What values can the METHOD attribute have?">
+
+         <input type="HIDDEN" name="A1" value="The GET and POST values">
+
+         <p>
+
+         <input type="radio" name="one" onclick="0" value="1">The GET and POST values.
+
+         <br>
+
+         <input type="radio" name="one" onclick="0" value="2">The PUT and PLACE values.
+
+         <br>
+
+         <input type="radio" name="one" onclick="0" value="3">The POST and REQUEST values.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 2: What tag is used for pull down and scrolling menus?
+
+         <input type="HIDDEN" name="Q2" value="What tag is used for pull down and scrolling menus?">
+
+         <input type="HIDDEN" name="A2" value="The SELECT tag.">
+
+         <p>
+
+         <input type="radio" name="two" onclick="0" value="1">The &lt;SELECT&gt; tag.
+
+         <br>
+
+         <input type="radio" name="two" onclick="0" value="2">The &lt;TEXT&gt; tag.
+
+         <br>
+
+         <input type="radio" name="two" onclick="0" value="3">The &lt;FORM&gt; tag.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 3: What attribute does every &lt;INPUT&gt; tag contain?
+
+         <input type="HIDDEN" name="Q3" value="What attribute does every INPUT tag contain?">
+
+         <input type="HIDDEN" name="A3" value="The TYPE attribute">
+
+         <p>
+
+         <input type="radio" name="three" onclick="0" value="1">The TYPE attribute.
+
+         <br>
+
+         <input type="radio" name="three" onclick="0" value="2">The SIZE attribute.
+
+         <br>
+
+         <input type="radio" name="three" onclick="0" value="3">The COLS attribute.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 4: What shape is a radio button?
+
+         <input type="HIDDEN" name="Q4" value="What shape is a radio button?">
+
+         <input type="HIDDEN" name="A4" value="A circle.">
+
+         <p>
+
+         <input type="radio" name="four" onclick="0" value="1">A diamond.
+
+         <br>
+
+         <input type="radio" name="four" onclick="0" value="2">A circle.
+
+         <br>
+
+         <input type="radio" name="four" onclick="0" value="3">A square.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 5: What tag is used to define a text area?
+
+         <input type="HIDDEN" name="Q5" value="What tag is used to define a text area?">
+
+         <input type="HIDDEN" name="A5" value="The TEXTAREA tag.">
+
+         <p>
+
+         <input type="radio" name="five" onclick="0" value="1">The &lt;AREA&gt; tag.
+
+         <br>
+
+         <input type="radio" name="five" onclick="0" value="2">The &lt;TEXTAREA&gt; tag.
+
+         <br>
+
+         <input type="radio" name="five" onclick="0" value="3">The &lt;TEXT&gt; tag.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Now that you have completed the Quick Quiz, please press the Submit button to see your results. If you would like to restart the Quick Quiz, press the Clear button. If nothing happens when the Submit button is pressed, your browser does not support JavaScript. In this case, you should click <a href="Answers8.html">here</a> for the answers.
+
+         <p>
+
+         <input type="BUTTON" value="Submit" onclick="checkQuiz(this.form)">
+
+         <input type="RESET" value="Clear">
+
+        </form>
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Please click the Next Chapter button below to advance to the next chapter.
+
+       <blockquote>
+
+       <div class="spacer-15"></div>
+
+       <div style="text-align:center">
+
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+
+         <tr>
+
+          <td>
+
+           <a href="Chapter9.html">
+
+            <img src="../media/buttons/NextChapter.gif" alt="Next Chapter"></a></td>
+
+         </tr>
+
+        </table>
+
+       </div>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

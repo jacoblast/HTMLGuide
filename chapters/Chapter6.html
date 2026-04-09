@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6: Tables</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+<script>
+  function checkQuiz(form) {
+    var qNames  = ["one", "two", "three", "four", "five"];
+    var correct = [1, 0, 0, 2, 0];
+    var html = '<h2>Quick Quiz Results</h2>'
+      + '<p>Green = correct answer, red = incorrect.</p><hr>';
+    for (var i = 0; i < qNames.length; i++) {
+      var radios   = form[qNames[i]];
+      var selected = -1;
+      for (var j = 0; j < radios.length; j++) { if (radios[j].checked) selected = j; }
+      var ok  = (selected === correct[i]);
+      var cls = ok ? 'q-correct' : 'q-wrong';
+      html += '<div class="q-result ' + cls + '"><strong>'
+            + (ok ? '&#10003;' : '&#10007;') + ' Question ' + (i+1) + '</strong><br>'
+            + form['Q'+(i+1)].value + '<br><em>Correct answer: '
+            + form['A'+(i+1)].value + '</em></div><hr>';
+    }
+    html += '<button onclick="document.getElementById(\'quiz-modal\').style.display=\'none\'">Close</button>';
+    document.getElementById('quiz-modal-inner').innerHTML = html;
+    document.getElementById('quiz-modal').style.display = 'block';
+  }
+</script>
+
+ 
+  <div style="text-align:center">
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter6/Title.gif" alt="Chapter 6: Tables"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          Goals of this Chapter
+         </b>
+        
+        <p>
+        After completing this chapter, you should be able to insert a table, with many features and cells, into your document.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Chapter Sections
+         </b>
+        
+        <p> 
+        The sections of Chapter Six are as follows:
+        <p>
+        <ul> 
+         <li><a href="#Section1">Section 6.1: About Tables</a>
+         <li><a href="#Section2">Section 6.2: Your First Table</a>
+         <li><a href="#Section3">Section 6.3: Table Borders</a>
+         <li><a href="#Section4">Section 6.4: More Table Options</a>
+         <li><a href="#Section5">Section 6.5: Quick Quiz</a>
+        </ul>
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section1"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter6/Section1.gif" alt="Section 6.1: About Tables"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Tables can be used to display information in a organized fashion. They are relatively simple and easy to understand. Once you are familiar with them, you will be able to use them in many ways.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="TABLETag"></a>
+   <a name="TDTag"></a>
+   <a name="TRTag"></a>
+   <a name="Section2"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter6/Section2.gif" alt="Section 6.2: Your First Table"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        In this section you will learn the basics of table creation. A table starts off with the &lt;TABLE&gt; tag set.
+        <p>
+        
+         <pre>&lt;TABLE&gt;
+&lt;/TABLE&gt;</pre>
+        
+        <p>
+        Next, a table row must be defined by using the &lt;TR&gt; tag set.
+        <p>
+        
+         <pre>&lt;TABLE&gt;
+	&lt;TR&gt;
+	&lt;/TR&gt;
+&lt;/TABLE&gt;</pre>
+        
+        <p>
+        A specific table cell must now be defined with the &lt;TD&gt; tag set. Even if the row will only have one cell, the &lt;TD&gt; tag must still be used.
+        <p>
+        
+         <pre>&lt;TABLE&gt;
+	&lt;TR&gt;
+		&lt;TD&gt;
+			Text within the first cell...
+		&lt;/TD&gt;
+	&lt;/TR&gt;
+&lt;/TABLE&gt;</pre>
+        
+        <p>
+        Making a second cell in the first row is very simple. Simply add an additional &lt;TD&gt; tag inside the &lt;TR&gt; tag. Making a second cell is very similar. Add an additional &lt;TR&gt; tag inside the &lt;TABLE&gt; tag. The following is the code of a slightly more complex table showing the score of a Red Sox and Yankees baseball game.
+        <p>
+        
+         <pre>&lt;TABLE&gt; 
+	&lt;TR&gt;
+		&lt;TD&gt;
+			Red Sox
+		&lt;/TD&gt;
+		&lt;TD&gt;
+			5
+  		&lt;/TD&gt;
+	&lt;/TR&gt;
+	&lt;TR&gt;
+		&lt;TD&gt;
+			Yankees
+		&lt;/TD&gt;
+		&lt;TD&gt;
+			2
+		&lt;/TD&gt;
+	&lt;/TR&gt;
+&lt;/TABLE&gt;</pre>
+        
+        <p>
+        The outcome of the above code.
+        <p>
+        <table>
+         <tr>
+          <td>
+           
+            Red Sox
+           
+          </td>
+          <td>
+           
+            5
+           
+          </td>
+         </tr>
+         <tr>
+          <td>
+           
+            Yankees
+           
+          </td>
+          <td>
+           
+            2
+           
+          </td>
+         </tr>
+        </table>
+        <p>
+        Not very exciting, but it will be when more options are applied.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section3"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter6/Section3.gif" alt="Section 6.3: Table Borders"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        There are three types of table border options, each one being an attribute. They are BORDER, CELLPADDING, and CELLSPACING. First, BORDER adjusts the amount of space in the outermost border of the table. For example, the code...
+        <p>
+        
+         <pre>&lt;TABLE BORDER=5&gt; 
+	&lt;TR&gt;
+		&lt;TD&gt;
+			Size 5 border table...	
+		&lt;/TD&gt;
+	&lt;/TR&gt;
+&lt;/TABLE&gt;</pre>
+        
+        <p>
+        ...will produce this table.
+        <p>
+        <table border="5">
+         <tr>
+          <td>
+           
+            Size 5 border table...
+           
+          </td>
+         </tr>
+        </table>
+        <p>
+        Next, there is the CELLPADDING attribute. It adjusts the margin inside the table's cells. The BORDER is set to 1 in this example to better illustrate the concept.
+        <p>
+        <table border="1" cellpadding="5">
+         <tr>
+          <td>
+           
+            Size 5 cell padding table...
+           
+          </td>
+         </tr>
+        </table>
+        <p>
+        Last, there is the CELLSPACING attribute It sets the space inside the table border. Again, the BORDER is set to 1.
+        <p>
+        <table border="1" cellspacing="5">
+         <tr>
+          <td>
+           
+            Size 5 cell spacing table...
+           
+          </td>
+         </tr>
+        </table>
+        <p>
+        All three attributes can also be used at once. They can also be set to zero.
+        <p>
+        <table border="5" cellpadding="5" cellspacing="5">
+         <tr>
+          <td>
+           
+            Size 5 border, cell padding, and cell spacing table...
+           
+          </td>
+         </tr>
+        </table>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="CAPTIONTag"></a>
+   <a name="THTag"></a>
+   <a name="Section4"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter6/Section4.gif" alt="Section 6.4: More Table Options"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        There are still a few options that can be used in tables. The first one is the &lt;CAPTION&gt; tag. If used like this...
+        <p>
+        
+         <pre>&lt;TABLE BORDER=1 CELLPADDING=5 CELLSPACING=0&gt;
+	&lt;CAPTION&gt;
+		Table caption...
+	&lt;/CAPTION&gt;
+	&lt;TR&gt;
+		&lt;TD&gt;
+			Table content...	
+		&lt;/TD&gt;
+	&lt;/TR&gt;
+&lt;/TABLE&gt;</pre>
+        
+        <p>
+        It will produce a caption above the table.
+        <p>
+        <table border="1" cellpadding="5" cellspacing="0">
+         <caption>
+          
+           Table caption...
+          
+         </caption>
+         <tr>
+          <td>
+           
+            Table content...
+           
+          </td>
+         </tr>
+        </table>
+        <p>
+        Another additional option is aligning text within the cell. Just put the ALIGN or VALIGN attributes in the &lt;TD&gt; tag. ALIGN has three values, LEFT, MIDDLE, or RIGHT. VALIGN also has three values, TOP, MIDDLE, or BOTTOM.
+        <p>
+        The HEIGHT and WIDTH attributes, which define the height and with of the entire table or a single cell, can go in either the &lt;TABLE&gt; tag or the &lt;TD&gt; tag. Their value should be expressed in either an absolute pixel amount, or a percent.
+        <p>
+        The last option is the &lt;TH&gt; tag. This tag defines a cell to be a header. Use it in place of the &lt;TD&gt; tag.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section5"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter6/Section5.gif" alt="Section 6.5: Quick Quiz"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        <form method="" action="">
+         Try to answer the following questions without looking back at the chapter.
+         <p>
+         <hr>
+         <p> 
+         Question 1: What tag is used to define a table?
+         <input type="HIDDEN" name="Q1" value="What tag is used to define a table?">
+         <input type="HIDDEN" name="A1" value="The TABLE tag.">
+         <p>
+         <input type="radio" name="one" onclick="0" value="1">The &lt;TABLESET&gt; tag.
+         <br>
+         <input type="radio" name="one" onclick="0" value="2">The &lt;TABLE&gt; tag.
+         <br>
+         <input type="radio" name="one" onclick="0" value="3">The &lt;DEFINE&gt; tag.
+         <p>
+         <hr>
+         <p> 
+         Question 2: Is a table cell or a table row defined first?
+         <input type="HIDDEN" name="Q2" value="Is a table cell or a table row defined first?">
+         <input type="HIDDEN" name="A2" value="A table row.">
+         <p>
+         <input type="radio" name="two" onclick="0" value="1">A table row.
+         <br>
+         <input type="radio" name="two" onclick="0" value="2">A table cell.
+         <br>
+         <input type="radio" name="two" onclick="0" value="3">Neither one.
+         <p>
+         <hr>
+         <p> 
+         Question 3: What two attributes define the height and width of a table?
+         <input type="HIDDEN" name="Q3" value="What two attributes define the height and width of a table?">
+         <input type="HIDDEN" name="A3" value="The HEIGHT and WIDTH">
+         <p>
+         <input type="radio" name="three" onclick="0" value="1">The HEIGHT and WIDTH attributes.
+         <br>
+         <input type="radio" name="three" onclick="0" value="2">The SIZE and SHAPE attributes.
+         <br>
+         <input type="radio" name="three" onclick="0" value="3">The DEPTH and LENGTH attributes.
+         <p>
+         <hr>
+         <p> 
+         Question 4: What attribute defines a table's border size?
+         <input type="HIDDEN" name="Q4" value="What attribute defines a table's border size?">
+         <input type="HIDDEN" name="A4" value="The BORDER attribute.">
+         <p>
+         <input type="radio" name="four" onclick="0" value="1">The SIZE attribute.
+         <br>
+         <input type="radio" name="four" onclick="0" value="2">The BORDERSIZE attribute.
+         <br>
+         <input type="radio" name="four" onclick="0" value="3">The BORDER attribute.
+         <p>
+         <hr>
+         <p> 
+         Question 5: What tag defines a table caption?
+         <input type="HIDDEN" name="Q5" value="What tag defines a table caption?">
+         <input type="HIDDEN" name="A5" value="The CAPTION tag.">
+         <p>
+         <input type="radio" name="five" onclick="0" value="1">The &lt;CAPTION&gt; tag.
+         <br>
+         <input type="radio" name="five" onclick="0" value="2">The &lt;TABLE&gt; tag.
+         <br>
+         <input type="radio" name="five" onclick="0" value="3">The &lt;TEXT&gt; tag.
+         <p>
+         <hr>
+         <p> 
+         Now that you have completed the quick quiz, please press the Submit button to see your result. If you would like to restart the quick quiz, press the Clear button. If nothing happens when the Submit button is pressed, your browser does not support JavaScript. In this case, you should click <a href="Answers6.html">here</a> for the answers.
+         <p>
+         <input type="BUTTON" value="Submit" onclick="checkQuiz(this.form)">
+         <input type="RESET" value="Clear">
+        </form>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Please click the Next Chapter button below to advance to the next chapter.
+       <blockquote>
+       <div class="spacer-15"></div>
+       <div style="text-align:center">
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+         <tr>
+          <td>
+           <a href="Chapter7.html">
+            <img src="../media/buttons/NextChapter.gif" alt="Next Chapter"></a></td>
+         </tr>
+        </table>
+       </div>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

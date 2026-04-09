@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+
+  <div style="text-align:center">
+   <img src="../media/headers/Features.jpg" alt="Features">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/Links.gif" alt="Links"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          About Links
+         </b>
+        
+        <p>
+        Below are what we think to be the best additional resources for the HTML language on the Internet. They include references, tutorials, and resources. Please take a look through them in order to find out more information. If you have a good HTML resource please submit it to our 
+        <a href="../gather/LinkExchange.html">
+         Link Exchange.
+        </a>
+        Press the Back button on your browser to return to the previous page.
+        <p>
+        <hr>
+        <p>
+        
+         <a href="http://www.w3.org/">
+          <b>
+           The World Wide Web Consortium
+          </b>
+         </a>
+        
+        <p>
+        This is the organization that defines what HTML is. It approves and develops tags into different versions of HTML. This is a good site to visit if you need more information about the HTML language. You will also find news related to the world wide web.
+        <p>
+        <hr>
+        <p>
+        
+         <a href="http://www.mcli.dist.maricopa.edu/tut/index.html">
+          <b>
+           Writing HTML
+          </b>
+         </a>
+        
+        <p>
+        Writing HTML is a very complete and concise HTML tutorial. It is a project of the Maricopa Center for Learning and Instruction written by Alan Levine, an instructional technologist at the Maricopa Community Colleges. The tutorial provides an excellent resource. We recommend looking here if you can't find a certain topic in our own tutorial.
+        <p>
+        <hr>
+        <p>
+        
+         <a href="http://www.ncsa.uiuc.edu/General/Internet/WWW/HTMLPrimer.html">
+          <b>
+           A Beginner's Guide to HTML
+          </b>
+         </a>
+        
+        <p>
+        This is another very nice tutorial. Although the entire tutorial consists of one long page, this site is worth looking at. Keep in mind that it is only an introduction and does not pretend to offer instructions on every aspect of HTML.
+        <p>
+        <hr>
+        <p>
+        
+         <a href="http://werbach.com/barebones/index.html">
+          <b>
+           The Bare Bones Guide to HTML
+          </b>
+         </a>
+        
+        <p>
+        This page is one giant list of tags. Unlike our Quick Tag reference, this page just lists the tags in categories. Minimal or no descriptions are offered. This page is good for people who know how to use tags and want to experiment with new ones that they've never heard of.
+        <p>
+        <hr>
+        <p>
+        
+         <a href="http://www.ncsa.uiuc.edu/demoweb/url-primer.html">
+          <b>
+           A Beginner's Guide to URLs
+          </b>
+         </a>
+        
+        <p>
+        A nice, but small resource outlining various types of URL pointers that can be used. These types include files, HTML pages, and gophers. If you are having trouble linking to your favorite web sites, read this resource from bottom to top.
+        <p>
+        <hr>
+        <p>
+        
+         <a href="http://robot0.ge.uiuc.edu/~carlosp/cs317/cft.html">
+          <b>
+           Carlos' Forms Tutorial
+          </b>
+         </a>
+        
+        <p>
+        This is a great forms tutorial created by Carlos A. Pero. It is fun, concise and simple. It starts off with a great example of an online form for the user to fill out. Take a look at this tutorial even if you already know about the inner workings of HTML forms.
+        <p>
+        <hr>
+        <p>
+        
+         <a href="http://www.cs.cmu.edu/~tilt/cgh/">
+          <b>
+           Composing Good HTML
+          </b>
+         </a>
+        
+        <p>
+        This page is a good HTML resource despite its length. It covers many aspects of HTML and includes many example images. This document attempts to address stylistic points of HTML composition, both at the document and the web level.
+        <p>
+        <hr>
+        <p>
+        
+         <a href="http://www.acm.usl.edu/~dxh0844/other/hypertext.html">
+          <b>
+           Directory of Hypertext Resources
+          </b>
+         </a>
+        
+        <p>
+        Tons of HTML related links. Topics include HTML guides and documentation, HTML authoring tools, editors, and HTML editor software packages. This page has an amazing amount of resources included in its list.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

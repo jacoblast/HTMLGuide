@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 1: Introduction to HTML</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+<script>
+  function checkQuiz(form) {
+    var qNames  = ["one", "two", "three", "four", "five"];
+    var correct = [1, 2, 0, 2, 0];
+    var html = '<h2>Quick Quiz Results</h2>'
+      + '<p>Green = correct answer, red = incorrect.</p><hr>';
+    for (var i = 0; i < qNames.length; i++) {
+      var radios   = form[qNames[i]];
+      var selected = -1;
+      for (var j = 0; j < radios.length; j++) { if (radios[j].checked) selected = j; }
+      var ok  = (selected === correct[i]);
+      var cls = ok ? 'q-correct' : 'q-wrong';
+      html += '<div class="q-result ' + cls + '"><strong>'
+            + (ok ? '&#10003;' : '&#10007;') + ' Question ' + (i+1) + '</strong><br>'
+            + form['Q'+(i+1)].value + '<br><em>Correct answer: '
+            + form['A'+(i+1)].value + '</em></div><hr>';
+    }
+    html += '<button onclick="document.getElementById(\'quiz-modal\').style.display=\'none\'">Close</button>';
+    document.getElementById('quiz-modal-inner').innerHTML = html;
+    document.getElementById('quiz-modal').style.display = 'block';
+  }
+</script>
+
+  <div style="text-align:center">
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter1/Title.gif" alt="Chapter 1: Introduction to HTML"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          Goals of this Chapter
+         </b>
+        
+        <p>
+        After completing this chapter, you should have a basic understanding of how HTML works, how to create a basic HTML document, and proper HTML structure.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Chapter Sections
+         </b>
+        
+        <p> 
+        The sections of Chapter One are as follows:
+        <p>
+        <ul> 
+         <li><a href="#Section1">Section 1.1: HTML Tags</a>
+         <li><a href="#Section2">Section 1.2: Structuring HTML</a>
+         <li><a href="#Section3">Section 1.3: Starting the Document</a>
+         <li><a href="#Section4">Section 1.4: Quick Quiz</a>
+        </ul>
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section1"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter1/Section1.gif" alt="Section 1.1: HTML Tags"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The primary building block of the HTML language is the <b>tag</b>. A tag is a command that tells a web browser how to display a certain aspect of the document. A tag starts with an opening bracket (&lt;), followed by the tag name, and ends with a closing bracket (&gt;).
+        <p>
+        There are two kinds of tags: <b>tag sets</b>, and <b>stand-alone tags</b>. Tag sets consist of an opening and closing tag. Everything between the two is affected. Stand-alone tags affect the page by themselves.
+        <p>
+        Tags can have special options within them. These options affect the result the tag has on the document. Here's an example which uses the &lt;FONT&gt; tag. Take notice of how the closing tag differs from the opening tag in the following example:
+        <p>
+        
+         <pre>&lt;FONT&gt;
+	Hello world!
+&lt;/FONT&gt;</pre>
+        
+        <p>
+        The name is now defined within the opening and closing tags. Special options can be used at this point.
+        <p>
+        
+         <pre>&lt;FONT SIZE&gt;
+	Hello world!
+&lt;/FONT&gt;</pre>
+        
+        <p>
+        SIZE is now defined as an option inside only the opening &lt;FONT&gt; tag. SIZE still needs a value in order to become effective.
+        <p>
+        
+         <pre>&lt;FONT SIZE=5&gt;
+	Hello world!
+&lt;/FONT&gt;</pre>
+        
+        <p>
+        This tells the web browser to display the text "Hello world!" in font size 5. The result of this code will appear as follows in a web browser.
+        <p>
+        
+         Hello world!
+        
+        <p>
+        Notice that the closing tag of the tag set does not contain the code SIZE=5. The only text included in a closing tag is a slash followed by the tag name.
+        <p>
+        Consider the previous code example again and look closely at the SIZE=5 part. It is called an <b>attribute</b>. Attributes must always have a <b>value</b>. The value of SIZE is 5 in the previous example.
+        <p>
+        A <b>flag</b> is very similar to an attribute. The difference is that a flag lacks a value; it has only a name. The tag we will use for demonstration of this concept is one used for making dividers, or horizontal rules. This tag also happens to be a stand-alone tag.
+        <p>
+        
+         <pre>&lt;HR&gt;</pre>
+        
+        <p>
+        The following is an example of a simple divider with no attributes or flags.
+        <p>
+        <hr>
+        <p>
+        When the flag NOSHADE is applied to the &lt;HR&gt; tag, the following alternative result is achieved.
+        <p>
+        <hr>
+        <p>
+        At this point in the tutorial, you should have picked up the basics of HTML tags. If you would like to review, please feel free to reread the previous section.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section2"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter1/Section2.gif" alt="Section 1.2: Structuring HTML"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        In order to keep your code readable and editable, we suggest a certain kind of code structure. This structure is not mandatory since HTML is a free form language with no required structure. Our own structuring technique is based on indenting. Everything enclosed between an opening and closing tag is indented. The indented code can include an additional tag, and that tag can contain even more. Consider this example in which we use the &lt;FONT&gt; and &lt;STRIKE&gt; tags.
+        <p>
+        
+         <pre>&lt;STRIKE&gt;
+	&lt;FONT SIZE=5&gt;
+		Hello world!
+	&lt;/FONT&gt;
+&lt;/STRIKE&gt;</pre>
+        
+        <p>
+        This will make the text "Hello world!" size 5 <b>and</b> it will put a line through it, striking it out. An easy way to check that you have indented properly is to make sure that <b>opening and closing tags align vertically</b>.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="BODYTag"></a>
+   <a name="HEADTag"></a>
+   <a name="HTMLTag"></a>
+   <a name="TITLETag"></a>
+   <a name="Section3"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter1/Section3.gif" alt="Section 1.3: Starting the Document"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        All HTML documents require a few basic tags. The first tag is the &lt;HTML&gt; tag that defines an HTML document. This tag is a tag set and encloses the entire code.
+        <p>
+        
+         <pre>&lt;HTML&gt;
+&lt;/HTML&gt;</pre>
+        
+        <p>
+        An HTML document has two main parts, the &lt;HEAD&gt; and the &lt;BODY&gt;. The &lt;HEAD&gt; includes information about the page and data that will be used throughout it. The &lt;BODY&gt; contains the actual content. The &lt;HEAD&gt; always comes first and the &lt;BODY&gt; second.
+        <p>
+        
+         <pre>&lt;HTML&gt;
+	&lt;HEAD&gt;
+	&lt;/HEAD&gt;
+	&lt;BODY&gt;
+	&lt;/BODY&gt;
+&lt;/HTML&gt;</pre>
+        
+        <p>
+        Inside the &lt;HEAD&gt; is where the &lt;TITLE&gt; is located. The &lt;TITLE&gt; sets the document name as it will appear in the top bar of the browser window. The &lt;TITLE&gt; should be a very short description or header relating to the specific page.
+        <p>
+        
+         <pre>&lt;HTML&gt;
+	&lt;HEAD&gt;
+		&lt;TITLE&gt;
+			Your title goes here...
+		&lt;/TITLE&gt;
+	&lt;/HEAD&gt;
+	&lt;BODY&gt;
+	&lt;/BODY&gt;
+&lt;/HTML&gt;</pre>
+        
+        <p>
+        Now that the code structure is set up, the content can be started on in the &lt;BODY&gt;. Later, the &lt;BODY&gt; will contain a large amount of code, but for now just write a small sentence for testing purposes. 
+        <p>
+        
+         <pre>&lt;HTML&gt;
+	&lt;HEAD&gt;
+		&lt;TITLE&gt;
+			Your title goes here...
+		&lt;/TITLE&gt;
+	&lt;/HEAD&gt;
+	&lt;BODY&gt;
+		Your content goes here...
+	&lt;/BODY&gt;
+&lt;/HTML&gt;</pre>
+        
+        <p>
+        Congratulations! You have completed the most basic HTML document possible. Do not forget to save your work. This main page should be saved as <b>index.html</b>, the name for the first document of a site.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section4"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter1/Section4.gif" alt="Section 1.4: Quick Quiz"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        <form>
+         Try to answer the following questions without looking back at the chapter.
+         <p>
+         <hr>
+         <p> 
+         Question 1: What does a tag begin and end with?
+         <input type="HIDDEN" name="Q1" value="What does a tag begin and end with?">
+         <input type="HIDDEN" name="A1" value="An opening bracket and a closing bracket.">
+         <p>
+         <input type="radio" name="one" onclick="0" value="1">Two of the same number.
+         <br>
+         <input type="radio" name="one" onclick="0" value="2">An opening bracket and a closing bracket.
+         <br>
+         <input type="radio" name="one" onclick="0" value="3">A plus sign and a minus sign.
+         <p>
+         <hr>
+         <p> 
+         Question 2: What is an attribute with no value?
+         <input type="HIDDEN" name="Q2" value="What is an attribute with no value?">
+         <input type="HIDDEN" name="A2" value="A flag.">
+         <p>
+         <input type="radio" name="two" onclick="0" value="1">A non-value attribute.
+         <br>
+         <input type="radio" name="two" onclick="0" value="2">A stand-alone tag.
+         <br>
+         <input type="radio" name="two" onclick="0" value="3">A flag.
+         <p>
+         <hr>
+         <p> 
+         Question 3: What are the two main parts of an HTML document?
+         <input type="HIDDEN" name="Q3" value="What are the two main parts of an HTML document?">
+         <input type="HIDDEN" name="A3" value="The HEAD and BODY.">
+         <p>
+         <input type="radio" name="three" onclick="0" value="1">The &lt;HEAD&gt; and &lt;BODY&gt;.
+         <br>
+         <input type="radio" name="three" onclick="0" value="2">The attribute and flag.
+         <br>
+         <input type="radio" name="three" onclick="0" value="3">The document and content.
+         <p>
+         <hr>
+         <p> 
+         Question 4: What tag does an HTML document begin with?
+         <input type="HIDDEN" name="Q4" value="What tag does an HTML document begin with?">
+         <input type="HIDDEN" name="A4" value="A HTML tag.">
+         <p>
+         <input type="radio" name="four" onclick="0" value="1">A &lt;HEAD&gt; tag.
+         <br>
+         <input type="radio" name="four" onclick="0" value="2">A &lt;TITLE&gt; tag.
+         <br>
+         <input type="radio" name="four" onclick="0" value="3">A &lt;HTML&gt; tag.
+         <p>
+         <hr>
+         <p> 
+         Question 5: What does the &lt;BODY&gt; tag do?
+         <input type="HIDDEN" name="Q5" value="What does the BODY tag do?">
+         <input type="HIDDEN" name="A5" value="It contains the content of the page.">
+         <p>
+         <input type="radio" name="five" onclick="0" value="1">It contains the content of the page.
+         <br>
+         <input type="radio" name="five" onclick="0" value="2">It applies a flag to a tag.
+         <br>
+         <input type="radio" name="five" onclick="0" value="3">It helps with the organization of code.
+         <p>
+         <hr>
+         <p> 
+         Now that you have completed the Quick Quiz, please press the Submit button to see your results. If you would like to restart the Quick Quiz, press the Clear button. If nothing happens when the Submit button is pressed, your browser does not support JavaScript. In this case, you should click <a href="Answers1.html">here</a> for the answers.
+         <p>
+         <input type="BUTTON" value="Submit" onclick="checkQuiz(this.form)">
+         <input type="RESET" value="Clear">
+        </form>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Please click the Next Chapter button below to advance to the next chapter.
+       <blockquote>
+       <div class="spacer-15"></div>
+       <div style="text-align:center">
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+         <tr>
+          <td>
+           <a href="Chapter2.html">
+            <img src="../media/buttons/NextChapter.gif" alt="Next Chapter"></a></td>
+         </tr>
+        </table>
+       </div>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

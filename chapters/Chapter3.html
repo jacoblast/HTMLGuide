@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3: Images</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+<script>
+  function checkQuiz(form) {
+    var qNames  = ["one", "two", "three", "four", "five"];
+    var correct = [2, 1, 2, 0, 0];
+    var html = '<h2>Quick Quiz Results</h2>'
+      + '<p>Green = correct answer, red = incorrect.</p><hr>';
+    for (var i = 0; i < qNames.length; i++) {
+      var radios   = form[qNames[i]];
+      var selected = -1;
+      for (var j = 0; j < radios.length; j++) { if (radios[j].checked) selected = j; }
+      var ok  = (selected === correct[i]);
+      var cls = ok ? 'q-correct' : 'q-wrong';
+      html += '<div class="q-result ' + cls + '"><strong>'
+            + (ok ? '&#10003;' : '&#10007;') + ' Question ' + (i+1) + '</strong><br>'
+            + form['Q'+(i+1)].value + '<br><em>Correct answer: '
+            + form['A'+(i+1)].value + '</em></div><hr>';
+    }
+    html += '<button onclick="document.getElementById(\'quiz-modal\').style.display=\'none\'">Close</button>';
+    document.getElementById('quiz-modal-inner').innerHTML = html;
+    document.getElementById('quiz-modal').style.display = 'block';
+  }
+</script>
+
+  <div style="text-align:center">
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter3/Title.gif" alt="Chapter 3: Images"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          Goals of this Chapter
+         </b>
+        
+        <p>
+        After completing this chapter, you should be able to insert an image in your web page, manipulate it in various ways, and have a basic understanding of file formats, colors, and dithering.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Chapter Sections
+         </b>
+        
+        <p> 
+        The sections of Chapter Three are as follows:
+        <p>
+        <ul> 
+         <li><a href="#Section1">Section 3.1: About Images</a>
+         <li><a href="#Section2">Section 3.2: File Formats</a>
+         <li><a href="#Section3">Section 3.3: Colors and Dithering</a>
+         <li><a href="#Section4">Section 3.4: The &lt;IMG&gt; Tag</a>
+         <li><a href="#Section5">Section 3.5: Anti-Aliasing Images</a> 
+         <li><a href="#Section6">Section 3.6: Quick Quiz</a>
+        </ul>
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section1"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter3/Section1.gif" alt="Section 3.1: About Images"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Imagine what the World Wide Web would be like without images. As you can imagine, they play a vital role in the presentation of information. Well-designed web pages usually contain a fair amount of images.
+        <p>
+        When designing your images you should use a graphics application similar to Photoshop. Because Photoshop itself costs $500, it is a good idea to look for a freeware/shareware graphics application. There are many such applications available to download off the web.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section2"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter3/Section2.gif" alt="Section 3.2: File Formats"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The two file formats used for images on the web are GIF, Graphics Interchange Format, and JPEG, Joint Picture Experts Group. GIF is mainly used for line art and simple pictures. JPEG is used for photographic images and gradients.
+        <p>
+        One great advantage of the GIF format is its ability to support slide-show style animations. You can create these animations by making the frames separately, then putting them together with a GIF animation application. Like graphics applications, GIF animation applications are available to download off the web.
+        <p>
+        When saving images to use on your web page, always save them as either a GIF or a JPEG using a graphics application.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section3"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter3/Section3.gif" alt="Section 3.3: Colors and Dithering"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Some visitors browsing your web pages will have monitors that support thousands or millions of colors. But the majority of web users use monitors that support only 256 colors. Therefore, you will have to create your graphics using something called the <b>216 color palette</b>.
+        <p>
+        The 216 color palette is a collection of 216 colors that will look exactly the same on anyone's monitor, regardless of the pixel depth. Please note that the 216 color palette can only be used with the GIF format.
+        <p>
+        Keep in mind that this palette should not always be used. When dealing with photographic images, use the JPEG format instead. When a user with a 256 color monitor comes to your site, their browser will "dither" the photo.
+        <p>
+        Dithering is a method that a browser uses to display colors that the user's monitor cannot actually display. By making single pixels of different colors line up, the browser can emulate the non-displayable colors.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="IMGTag"></a>
+   <a name="Section4"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter3/Section4.gif" alt="Section 3.4: The <IMG> Tag"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The &lt;IMG&gt; tag is used to insert images into your web pages. First, you will need a sample image to work with. Follow the instructions below to download this sample image.
+        <p>
+        <img src="../media/examples/Button.gif" alt="Button">
+        <p>
+        Right click the image if you use Windows or click and hold it if you use a Mac. Choose "Save as..." from the drop down menu. Save it as "Button.gif" in an "images" directory located in the same place as index.html.
+        <p>
+        An image is inserted with the stand-alone &lt;IMG&gt; tag in the following way.
+        <p>
+        
+         <pre>&lt;IMG SRC="images/Button.gif"&gt;</pre>
+        
+        <p>
+        The image is named Button.gif. It must located in a folder named images. Various attributes can be used with the &lt;IMG&gt; tag. The BORDER attribute defines the number of pixels outlining the image. The WIDTH attribute defines the width of the image. If no HEIGHT is defined, the image proportions will remain constant as the WIDTH attribute is adjusted.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section5"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter3/Section5.gif" alt="Section 3.5: Anti-Aliasing Images"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The image processing technique called anti-aliasing is a method of making diagonal edges look smooth. It is done by adding shades of an intermediate color along the desired edge. It ends up fooling the eye.
+        <p>
+        The best way to anti-alias your images accurately is to use an application that supports it. An alternate technique is to design your images at double the desired size, then shrink them down. This technique will be sufficient in most cases.
+        <p>
+        A precaution to take when anti-aliasing your images is to double check the background color. If the image is anti-aliased onto a color different that the original background color, you will see an ugly border surrounding the image.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section6"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter3/Section6.gif" alt="Section 3.6: Quick Quiz"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        <form>
+         Try to answer the following questions without looking back at the chapter.
+         <p>
+         <hr>
+         <p> 
+         Question 1: What two file formats are used on the web?
+         <input type="HIDDEN" name="Q1" value="What two file formats are used on the web?">
+         <input type="HIDDEN" name="A1" value="GIF and JPEG.">
+         <p>
+         <input type="radio" name="one" onclick="0" value="1">GIF and BMP.
+         <br>
+         <input type="radio" name="one" onclick="0" value="2">BMP and JPEG.
+         <br>
+         <input type="radio" name="one" onclick="0" value="3">GIF and JPEG.
+         <p>
+         <hr>
+         <p> 
+         Question 2: What file format would be used to display a photo?
+         <input type="HIDDEN" name="Q2" value="What file format would be used to display a photo?">
+         <input type="HIDDEN" name="A2" value="The JPEG format.">
+         <p>
+         <input type="radio" name="two" onclick="0" value="1">The GIF format.
+         <br>
+         <input type="radio" name="two" onclick="0" value="2">The JPEG format.
+         <br>
+         <input type="radio" name="two" onclick="0" value="3">The BMP format.
+         <p>
+         <hr>
+         <p> 
+         Question 3: Which piece of code would correctly display an image?
+         <input type="HIDDEN" name="Q3" value="Which piece of code would correctly display an image?">
+         <input type="HIDDEN" name="A3" value="IMG SRC='images/Button.gif'">
+         <p>
+         <input type="radio" name="three" onclick="0" value="1">&lt;IMAGE SOURCE="images/Button.gif"&gt;
+         <br>
+         <input type="radio" name="three" onclick="0" value="2">&lt;IMG SRC="images:Button.gif"&gt;
+         <br>
+         <input type="radio" name="three" onclick="0" value="3">&lt;IMG SRC="images/Button.gif"&gt;
+         <p>
+         <hr>
+         <p> 
+         Question 4: Which attribute defines the size of a border around an image?
+         <input type="HIDDEN" name="Q4" value="Which attribute defines the size of a border around an image?">
+         <input type="HIDDEN" name="A4" value="The BORDER attribute.">
+         <p>
+         <input type="radio" name="four" onclick="0" value="1">The BORDER attribute.
+         <br>
+         <input type="radio" name="four" onclick="0" value="2">The WIDTH attribute.
+         <br>
+         <input type="radio" name="four" onclick="0" value="3">The SIZE attribute.
+         <p>
+         <hr>
+         <p> 
+         Question 5: Why would you want to anti-alias an image?
+         <input type="HIDDEN" name="Q5" value="Why would you want to anti-alias an image?">
+         <input type="HIDDEN" name="A5" value="You would want to get rid of jagged-looking diagonal lines.">
+         <p>
+         <input type="radio" name="five" onclick="0" value="1">You would want to get rid of jagged-looking diagonal lines.
+         <br>
+         <input type="radio" name="five" onclick="0" value="2">You would want to convert the image to the JPEG format.
+         <br>
+         <input type="radio" name="five" onclick="0" value="3">You would want to resize the image to fifty percent.
+         <p>
+         <hr>
+         <p> 
+         Now that you have completed the Quick Quiz, please press the Submit button to see your results. If you would like to restart the Quick Quiz, press the Clear button. If nothing happens when the Submit button is pressed, your browser does not support JavaScript. In this case, you should click <a href="Answers3.html">here</a> for the answers.
+         <p>
+         <input type="BUTTON" value="Submit" onclick="checkQuiz(this.form)">
+         <input type="RESET" value="Clear">
+        </form>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Please click the Next Chapter button below to advance to the next chapter.
+       <blockquote>
+       <div class="spacer-15"></div>
+       <div style="text-align:center">
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+         <tr>
+          <td>
+           <a href="Chapter4.html">
+            <img src="../media/buttons/NextChapter.gif" alt="Next Chapter"></a></td>
+         </tr>
+        </table>
+       </div>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

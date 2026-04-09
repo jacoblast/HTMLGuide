@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7: Frames</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+<script>
+  function checkQuiz(form) {
+    var qNames  = ["one", "two", "three", "four", "five"];
+    var correct = [1, 1, 0, 2, 0];
+    var html = '<h2>Quick Quiz Results</h2>'
+      + '<p>Green = correct answer, red = incorrect.</p><hr>';
+    for (var i = 0; i < qNames.length; i++) {
+      var radios   = form[qNames[i]];
+      var selected = -1;
+      for (var j = 0; j < radios.length; j++) { if (radios[j].checked) selected = j; }
+      var ok  = (selected === correct[i]);
+      var cls = ok ? 'q-correct' : 'q-wrong';
+      html += '<div class="q-result ' + cls + '"><strong>'
+            + (ok ? '&#10003;' : '&#10007;') + ' Question ' + (i+1) + '</strong><br>'
+            + form['Q'+(i+1)].value + '<br><em>Correct answer: '
+            + form['A'+(i+1)].value + '</em></div><hr>';
+    }
+    html += '<button onclick="document.getElementById(\'quiz-modal\').style.display=\'none\'">Close</button>';
+    document.getElementById('quiz-modal-inner').innerHTML = html;
+    document.getElementById('quiz-modal').style.display = 'block';
+  }
+</script>
+
+
+ 
+
+  <div style="text-align:center">
+
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+
+   <map name="NavigationBar">
+
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+
+   </map>
+
+   <div class="spacer-25"></div>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter7/Title.gif" alt="Chapter 7: Frames"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        
+
+         <b>
+
+          Goals of this Chapter
+
+         </b>
+
+        
+
+        <p>
+
+        After completing this chapter, you should be able to use frames in your own web pages.
+
+        <p>
+
+        <hr>
+
+        <p>
+
+        
+
+         <b>
+
+          Chapter Sections
+
+         </b>
+
+        
+
+        <p> 
+
+        The sections of Chapter Seven are as follows:
+
+        <p>
+
+        <ul> 
+
+         <li><a href="#Section1">Section 7.1: About Frames</a>
+
+         <li><a href="#Section2">Section 7.2: The &lt;FRAMESET&gt; Tag</a>
+
+         <li><a href="#Section3">Section 7.3: The &lt;FRAME&gt; Tag</a>
+
+         <li><a href="#Section4">Section 7.4: The &lt;NOFRAMES&gt; Tag</a>
+
+         <li><a href="#Section5">Section 7.5: Target Practice</a>
+
+         <li><a href="#Section6">Section 7.6: Quick Quiz</a>
+
+        </ul>
+
+       </blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section1"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter7/Section1.gif" alt="Section 7.1: About Frames"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Frames allow users to view more than one web page in a window at a time. You can divide the user's window into any number of sections. This feature can be very functional and attractive, if used correctly.
+
+       </blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="FRAMESETTag"></a>
+
+   <a name="Section2"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter7/Section2.gif" alt="Section 7.2: The <FRAMESET> Tag"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        The tag used to define frames is the &lt;FRAMESET&gt; tag set. This tag contains many attributes. To start, the ROWS and COLS attributes will be discussed. These attributes are used to set the height and width of frames. To make the window divided with a top and a bottom frame, use the ROWS parameter. To make the window divided with a left and a right frame, use the COLS parameter.
+
+        <p>
+
+        The values of the ROWS and COLS attributes are comma separated lists. They work, respectively, top to bottom, and left to right. To make a page divided like this...
+
+        <p>
+
+        <table border="1" cellpadding="0" cellspacing="0" width="100" height="75">
+
+         <tr>
+
+          <td style="background-color:#AAAAAA" width="50">
+
+           <img src="../media/Blank.gif">
+
+          </td>
+
+          <td style="background-color:#AAAAAA" width="50">
+
+           <img src="../media/Blank.gif">
+
+          </td>
+
+         </tr>
+
+        </table>
+
+        <p>
+
+        ...the following code would be used.
+
+        <p>
+
+        
+
+         <pre>&lt;FRAMESET COLS="*, *"&gt;
+
+&lt;/FRAMESET&gt;</pre>
+
+        
+
+        <p>
+
+        Notice that the widths were written as stars. There are two other ways of defining widths; percent, and absolute. First, the stars represent an unknown, yet constant, amount. So if each frame is equal to one *, the split will always be down the middle of the screen, regardless of the resolution. If the value "*, 2*" were entered, the result would have been a window looking like this.
+
+        <p>
+
+        <table border="1" cellpadding="0" cellspacing="0" width="100" height="75">
+
+         <tr>
+
+          <td style="background-color:#AAAAAA" width="34%">
+
+           <img src="../media/Blank.gif">
+
+          </td>
+
+          <td style="background-color:#AAAAAA" width="66%">
+
+           <img src="../media/Blank.gif">
+
+          </td>
+
+         </tr>
+
+        </table>
+
+        <p>
+
+        Notice how the split is no longer in the middle.
+
+        <p>
+
+        Using percent, the same result as the first example could have been achieved with the following code.
+
+        <p>
+
+        
+
+         <pre>&lt;FRAMESET COLS="50%, 50%"&gt;
+
+&lt;/FRAMESET&gt;</pre>
+
+        
+
+        <p>
+
+        As you might have guessed, any percents may be entered as long as they add up to 100%.
+
+        <p>
+
+        Lastly, absolute pixel values may be entered. For example, a value of "100, *" would produce two frames. The first would be 100 pixels wide. The second would fill up the rest of the window. Any of the three spacing techniques can be used together in one ROWS or COLS value.
+
+        <p>
+
+        The only other attribute that can be used in the &lt;FRAMESET&gt; tag is BORDER. It can be added to change the thickness of the border between the frames.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="FRAMETag"></a>
+
+   <a name="Section3"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter7/Section3.gif" alt="Section 7.3: The <FRAME> Tag"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        The &lt;FRAME&gt; tag is used to specify which documents are to be displayed in which frame. In our example above, say that is was desired for the HTML document LeftFrame.html to appear in the left hand frame, and RightFrame.html to appear in the right hand frame. The &lt;FRAME&gt; tag would be added inside the &lt;FRAMESET&gt; tag, like this.
+
+        <p>
+
+        
+
+         <pre>&lt;FRAMESET COLS="*, *"&gt;
+
+	&lt;FRAME SRC="LeftFrame.html"&gt;
+
+	&lt;FRAME SRC="RightFrame.html"&gt;
+
+&lt;/FRAMESET&gt;</pre>
+
+        
+
+        <p>
+
+        You can also nest &lt;FRAMESET&gt; tags. To create a window divided like this...
+
+        <p>
+
+        <table border="1" cellpadding="0" cellspacing="0" width="100" height="75">
+
+         <tr>
+
+          <td style="background-color:#AAAAAA" rowspan="2" width="50%">
+
+           <img src="../media/Blank.gif">
+
+          </td>
+
+          <td style="background-color:#AAAAAA" rowspan="1">
+
+           <img src="../media/Blank.gif">
+
+          </td>
+
+         </tr>
+
+         <tr>
+
+          <td style="background-color:#AAAAAA" rowspan="1">
+
+           <img src="../media/Blank.gif">
+
+          </td>
+
+         </tr>
+
+        </table>
+
+        <p>
+
+        ...use the following code.
+
+        <p>
+
+        
+
+         <pre>&lt;FRAMESET COLS="*, *"&gt;
+
+	&lt;FRAME SRC="LeftFrame.html"&gt;
+
+	&lt;FRAMESET ROWS="*, *"&gt;
+
+		&lt;FRAME SRC="TopRightFrame.html"&gt;
+
+		&lt;FRAME SRC="BottomRightFrame.html"&gt;
+
+	&lt;/FRAMESET&gt;
+
+&lt;/FRAMESET&gt;</pre>
+
+        
+
+        <p>
+
+        There are two columns. The right hand column is divided into two rows.
+
+        <p>
+
+        Back to the &lt;FRAME&gt; tag. There are many attributes and flags defining how the document is displayed within the frame. They are listed here.
+
+        <p>
+
+        The SRC attribute defines the document to be displayed. The SCROLLING attribute defines whether the displayed page should scroll. The default value is YES. To turn scrolling off, insert a value of NO. The NORESIZE flag turns off frame resizing by the user. The MARGINHEIGHT and MARGINWIDTH attributes defines the margins of the displayed page.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="NOFRAMESTag"></a>
+
+   <a name="Section4"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter7/Section4.gif" alt="Section 7.4: The <NOFRAMES> Tag"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        This is an easy, but important, tag. If you do not use it, anybody using a browser that does not support frames will not be able to view your page. By using the &lt;NOFRAMES&gt; tag, anything you wish to define as the alternative to frames, will be displayed to the user.
+
+        <p>
+
+        In a frame setting document, include the &lt;NOFRAMES&gt; and &lt;/NOFRAMES&gt; tags. If possible, try to put some useful information inside them. If it is completely impossible to put something of value in, simply put some nice little message, similar to "Sorry, this site is only compatible with frames enabled browsers." Here is an example.
+
+        <p>
+
+        
+
+         <pre>&lt;FRAMESET COLS="*, *"&gt;
+
+	&lt;FRAME SRC="LeftFrame.html"&gt;
+
+	&lt;FRAME SRC="RightFrame.html"&gt;
+
+	&lt;NOFRAMES&gt;
+
+		Sorry, this site is only compatible with frames enabled browsers.
+
+	&lt;/NOFRAMES&gt;
+
+&lt;/FRAMESET&gt;
+
+</pre>
+
+        
+
+        <p>
+
+        Now anybody who visits this web page, and is not using Netscape or Internet Explorer, will see your message.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section5"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter7/Section5.gif" alt="Section 7.5: Target Practice"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        When you want your users to be able to click a link in one frame, and have the page update in another frame, you would need to use the TARGET attribute in your link. You would also have to use the NAME attribute in your &lt;FRAME&gt; tags.
+
+        <p>
+
+        First, you will need to name your frames. Your &lt;FRAME&gt; tags could look like this.
+
+        <p>
+
+        
+
+         <pre>&lt;FRAME SRC="LeftFrame.html" NAME="Left"&gt;
+
+&lt;FRAME SRC="RightFrame.html" NAME="Right"&gt;</pre>
+
+        
+
+        <p>
+
+        You want the user to be taken to a new page in Right when they click a link in Left. Suppose a link in LeftFrame.html looks like this.
+
+        <p>
+
+        
+
+         <pre>&lt;A HREF="Page.html"&gt;
+
+	Link...
+
+&lt;/A&gt;</pre>
+
+        
+
+        <p>
+
+        This code would update LeftFrame.html to Page.html. This code...
+
+        <p>
+
+        
+
+         <pre>&lt;A HREF="Page.html" TARGET="Right"&gt;
+
+	Link...
+
+&lt;/A&gt;</pre>
+
+        
+
+        <p>
+
+        ...would update RightFrame.html to Page.html, leaving LeftFrame.html intact.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section6"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter7/Section6.gif" alt="Section 7.6: Quick Quiz"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        <form method="" action="">
+
+         Try to answer the following questions without looking back at the chapter.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 1: What tag defines the presence of frames?
+
+         <input type="HIDDEN" name="Q1" value="What tag defines the presence of frames?">
+
+         <input type="HIDDEN" name="A1" value="The FRAMESET tag.">
+
+         <p>
+
+         <input type="radio" name="one" onclick="0" value="1">The &lt;FRAME&gt; tag.
+
+         <br>
+
+         <input type="radio" name="one" onclick="0" value="2">The &lt;FRAMESET&gt; tag.
+
+         <br>
+
+         <input type="radio" name="one" onclick="0" value="3">The &lt;NOFRAMES&gt; tag.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 2: What two attributes define frame height and width?
+
+         <input type="HIDDEN" name="Q2" value="What two attributes define frame height and width?">
+
+         <input type="HIDDEN" name="A2" value="The ROWS and COLS attributes.">
+
+         <p>
+
+         <input type="radio" name="two" onclick="0" value="1">The HEIGHT and WIDTH attributes.
+
+         <br>
+
+         <input type="radio" name="two" onclick="0" value="2">The ROWS and COLS attributes.
+
+         <br>
+
+         <input type="radio" name="two" onclick="0" value="3">The DEPTH and LENGTH attributes.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 3: What tag specifies which document is displayed within a specific frame?
+
+         <input type="HIDDEN" name="Q3" value="What tag specifies which document is displayed within a specific frame?">
+
+         <input type="HIDDEN" name="A3" value="The FRAME tag.">
+
+         <p>
+
+         <input type="radio" name="three" onclick="0" value="1">The &lt;FRAME&gt; tag.
+
+         <br>
+
+         <input type="radio" name="three" onclick="0" value="2">The &lt;DOCUMENT&gt; tag.
+
+         <br>
+
+         <input type="radio" name="three" onclick="0" value="3">The &lt;HTML&gt; tag.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 4: What two browsers support frames?
+
+         <input type="HIDDEN" name="Q4" value="What two browsers support frames?">
+
+         <input type="HIDDEN" name="A4" value="Netscape and Internet Explorer.">
+
+         <p>
+
+         <input type="radio" name="four" onclick="0" value="1">Netscape and Lynx.
+
+         <br>
+
+         <input type="radio" name="four" onclick="0" value="2">Lynx and Internet Explorer.
+
+         <br>
+
+         <input type="radio" name="four" onclick="0" value="3">Netscape and Internet Explorer.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Question 5: What tag provides alternate content for non frames users?
+
+         <input type="HIDDEN" name="Q5" value="What tag provides alternate content for non frames users?">
+
+         <input type="HIDDEN" name="A5" value="The NOFRAMES tag.">
+
+         <p>
+
+         <input type="radio" name="five" onclick="0" value="1">The &lt;NOFRAMES&gt; tag.
+
+         <br>
+
+         <input type="radio" name="five" onclick="0" value="2">The &lt;FRAMES&gt; tag.
+
+         <br>
+
+         <input type="radio" name="five" onclick="0" value="3">The &lt;FRAMESET&gt; tag.
+
+         <p>
+
+         <hr>
+
+         <p> 
+
+         Now that you have completed the Quick Quiz, please press the Submit button to see your results. If you would like to restart the Quick Quiz, press the Clear button. If nothing happens when the Submit button is pressed, your browser does not support JavaScript. In this case, you should click <a href="Answers7.html">here</a> for the answers.
+
+         <p>
+
+         <input type="BUTTON" value="Submit" onclick="checkQuiz(this.form)">
+
+         <input type="RESET" value="Clear">
+
+        </form>
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Please click the Next Chapter button below to advance to the next chapter.
+
+       <blockquote>
+
+       <div class="spacer-15"></div>
+
+       <div style="text-align:center">
+
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+
+         <tr>
+
+          <td>
+
+           <a href="Chapter8.html">
+
+            <img src="../media/buttons/NextChapter.gif" alt="Next Chapter"></a></td>
+
+         </tr>
+
+        </table>
+
+       </div>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

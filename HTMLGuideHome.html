@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Guide Home</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── main content card ── */
+    .main-table {
+      width: 562px;
+      border-collapse: collapse;
+      border: 1px solid #CCCCFF;
+      margin-top: 25px;
+    }
+
+    .main-table > tbody > tr:last-child > td {
+      background-color: #223344;
+      padding: 15px 0 25px;
+    }
+
+    /* ── inner cards (New Users / Returning Users) ── */
+    .sub-table {
+      width: 450px;
+      border-collapse: collapse;
+      border: 1px solid #CCCCFF;
+      margin: 0 auto;
+    }
+
+    .sub-table td.sub-cell {
+      background-color: #334455;
+      padding: 35px 0;
+    }
+
+    /* ── continue-button card ── */
+    .button-table {
+      width: 215px;
+      border-collapse: collapse;
+      border: 1px solid #CCCCFF;
+      margin: 15px auto 0;
+    }
+
+    /* ── footer ── */
+    .footer-table {
+      width: 562px;
+      border: none;
+      border-collapse: collapse;
+      margin-top: 1em;
+    }
+
+    /* ── typography helpers ── */
+    .section-title {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 10px 0;
+    }
+
+    blockquote {
+      margin: 0 40px;
+    }
+
+    img {
+      display: block;
+    }
+
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+  <div class="page-center">
+
+    <img src="media/headers/Home.jpg"
+         alt="Home">
+
+    <img src="media/NavigationBar.jpg"
+         usemap="#NavigationBar"
+         alt="Navigation Bar"
+         style="border: none;">
+    <map name="NavigationBar">
+      <area shape="circle" coords="59,50,23"   href="HTMLGuideHome.html"      alt="Home">
+      <area shape="circle" coords="122,51,22"  href="NewUsers.html"           alt="New Users">
+      <area shape="circle" coords="186,50,23"  href="ReturningUsers.html"     alt="Returning Users">
+      <area shape="circle" coords="250,51,23"  href="TableOfContents.html"    alt="Tutorial">
+      <area shape="circle" coords="315,50,23"  href="Features.html"           alt="Features">
+      <area shape="circle" coords="377,50,23"  href="SiteMap.html"            alt="Site Map">
+    </map>
+
+    <!-- ── main card ── -->
+    <table class="main-table">
+      <tr>
+        <td>
+          <img src="media/bars/HTMLGuideHome.gif"
+               alt="HTML Guide Home">
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <blockquote>
+            <div style="text-align: center;">
+              <img src="media/HTMLGuideTitle.gif"
+                   alt="HTML Guide"
+                   style="display: inline;">
+            </div>
+
+            <p><span class="section-title">HTML Guide Welcome</span></p>
+            <p>
+              Welcome to the HTML Guide! We hope you will find this site educational,
+              enjoyable, and easy to use. In order to make this site easy to navigate,
+              this page will point you straight to where you need to go. We have
+              designed this site so it will be easy to find your way around.
+            </p>
+
+            <hr>
+
+            <p><span class="section-title">Optimal Surfing</span></p>
+            <p>
+              This site takes full advantage of Netscape 3's layout and table options.
+              Because of this, we recommend using Netscape 3 or above, with your monitor
+              set to thousands of colors, and a resolution of 640 by 480 or greater. We
+              realize that these options are not possible for all visitors, so the site is
+              compatible with many browsers, including Internet Explorer and Lynx. It is
+              also possible to surf with only 256 colors. You can download Netscape 3.0
+              <a href="http://home.netscape.com/try/comprod/mirror/client_download.html">here.</a>
+            </p>
+
+            <hr>
+
+            <p><span class="section-title">About HTML</span></p>
+            <p>
+              HTML, or Hypertext Markup Language is a simple programming language that is
+              used to create web pages like this one. It should interest anyone who wants
+              to create their own home page or business page. Don't let the phrase
+              "programming language" scare you; HTML, unlike many other computer
+              languages, makes a lot of sense, and is easy to learn. It is one of the
+              newest and most sophisticated ways to communicate.
+            </p>
+
+            <hr>
+
+            <p><span class="section-title">About the Tutorial</span></p>
+            <p>
+              Our step-by-step tutorial will guide you through the world of HTML one piece
+              at a time. Our site also includes resources such as a quick index of HTML
+              tags, a list of Internet resources, and a chance to submit your own web page
+              in our Link Exchange area.
+            </p>
+          </blockquote>
+
+          <div class="spacer-25"></div>
+
+          <!-- ── New Users card ── -->
+          <table class="sub-table">
+            <tr>
+              <td>
+                <img src="media/bars/NewUsers.gif"
+                     alt="New Users">
+              </td>
+            </tr>
+            <tr>
+              <td class="sub-cell">
+                <blockquote>
+                  If you have never been to the HTML Guide before, click on the button
+                  below to continue. From there you will find out everything you need to
+                  know about starting the tutorial. You will also be able to access other
+                  site features.
+                </blockquote>
+                <table class="button-table">
+                  <tr>
+                    <td>
+                      <a href="NewUsers.html">
+                        <img src="media/buttons/Continue.gif"
+                             alt="Continue"
+                             style="border: none;">
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <div class="spacer-35"></div>
+
+          <!-- ── Returning Users card ── -->
+          <table class="sub-table">
+            <tr>
+              <td>
+                <img src="media/bars/ReturningUsers.gif"
+                     alt="Returning Users">
+              </td>
+            </tr>
+            <tr>
+              <td class="sub-cell">
+                <blockquote>
+                  If you are a returning user to the HTML Guide click below to continue.
+                  From there you will be able to access the tutorial and other site
+                  features.
+                </blockquote>
+                <table class="button-table">
+                  <tr>
+                    <td>
+                      <a href="ReturningUsers.html">
+                        <img src="media/buttons/Continue.gif"
+                             alt="Continue"
+                             style="border: none;">
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+
+          <div class="spacer-35"></div>
+        </td>
+      </tr>
+    </table>
+
+    <!-- ── footer ── -->
+    <table class="footer-table">
+      <tr>
+        <td style="padding: 10px; vertical-align: top; width: 180px;">
+          <a href="http://www.advanced.org/ThinkQuest/index.html">
+            <img src="media/ThinkQuest.gif"
+                 alt="ThinkQuest Home Page"
+                 width="160" height="110"
+                 style="border: none;">
+          </a>
+        </td>
+        <td style="padding: 10px; vertical-align: top;">
+          The HTML Guide: A World of Communication web site is an entry in the 1997
+          ThinkQuest contest. Entering teams try to make an outstanding educational web
+          site. For more information, click the button to the left to go to the ThinkQuest
+          site. All content and images &copy;1997 Jake, Owen, and Dan.
+        </td>
+      </tr>
+    </table>
+
+  </div>
+</body>
+</html>

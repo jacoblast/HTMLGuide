@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 9: Page Layout and Design</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+
+
+  <div style="text-align:center">
+
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+
+   <map name="NavigationBar">
+
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+
+   </map>
+
+   <div class="spacer-25"></div>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter9/Title.gif" alt="Chapter 9: Page Layout and Design"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        
+
+         <b>
+
+          Goals of this Chapter
+
+         </b>
+
+        
+
+        <p>
+
+        After completing this chapter you should have a good understanding of how to design attractive-looking web pages.
+
+        <p>
+
+        <hr>
+
+        <p>
+
+        
+
+         <b>
+
+          Chapter Sections
+
+         </b>
+
+        
+
+        <p> 
+
+        The sections of Chapter Nine are as follows:
+
+        <p>
+
+        <ul> 
+
+         <li><a href="#Section1">Section 9.1: About Design</a>
+
+         <li><a href="#Section2">Section 9.2: Colors</a>
+
+         <li><a href="#Section3">Section 9.3: Images</a>
+
+        </ul>
+
+       </blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section1"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter9/Section1.gif" alt="Section 9.1: About Design"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        All knowledge of the HTML language is useless unless the web pages created are attractive and well-designed. This chapter is one of the most important. Keep in mind that good design does not nessisarily mean using over-used formats or making your page look like a piece of art.
+
+        <p>
+
+        A good design is often the result of trial and error. In creating the HTML Guide site, we considered at least five other designs. We all thought that this one was the most attractive.
+
+        <p>
+
+        You can already tell that designing a site is not a simple process. This chapter will give you a few good tips that should help out.
+
+       </blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section2"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter9/Section2.gif" alt="Section 9.2: Colors"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Color is the most important aspect of design. Your whole site should have a color scheme. This site's color scheme is dark blue-green. A dark blue-green scheme should consist mainly of black, blue, green, and turquoise. Keep in mind that you can also use any other color you want, but most of your site should stick to a scheme. A few tips about colors and schemes are...
+
+        <p>
+
+        <ul>
+
+         <li>Use a subdued background color. Never use a bright red or green. Either use a very dark color or a very light color.
+
+         <li>If you want to use a background image, make it very subtle.
+
+         <li>Use different shades of the same color throughout your pages.
+
+        </ul>
+
+        <p>
+
+        Spend a little while playing around with colors. Let it all out; express yourself.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <a name="Section3"></a>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/chapter9/Section3.gif" alt="Section 9.3: Images"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Images go along with color. All of your images should follow your color scheme. Make your images carefully and try to avoid the following things...
+
+        <p>
+
+        <ul>
+
+         <li>Jagged edges
+
+         <li>Dithered colors
+
+         <li>Large file size
+
+         <li>Clashing colors
+
+        </ul>
+
+        <p>
+
+        Place your images on your page in an attractive arrangement. You can use a title image at the top, followed by small headers. Spend a while tinkering with your site's design.
+
+       <blockquote>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+   <div class="spacer-35"></div>
+
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+
+    <tr>
+
+     <td>
+
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+
+    </tr>
+
+    <tr>
+
+     <td class="dark">
+
+      
+
+       <div class="spacer-35"></div>
+
+       <blockquote>
+
+        Due to the nature of this chapter, there is no Quick Quiz. Please press the Next Chapter button below to advance to the next chapter.
+
+       <blockquote>
+
+       <div class="spacer-15"></div>
+
+       <div style="text-align:center">
+
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+
+         <tr>
+
+          <td>
+
+           <a href="Chapter10.html">
+
+            <img src="../media/buttons/NextChapter.gif" alt="Next Chapter"></a></td>
+
+         </tr>
+
+        </table>
+
+       </div>
+
+       <div class="spacer-25"></div>
+
+      
+
+     </td>
+
+    </tr>
+
+   </table>
+
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

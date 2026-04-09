@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 4: Links</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+<script>
+  function checkQuiz(form) {
+    var qNames  = ["one", "two", "three", "four", "five"];
+    var correct = [2, 2, 1, 2, 2];
+    var html = '<h2>Quick Quiz Results</h2>'
+      + '<p>Green = correct answer, red = incorrect.</p><hr>';
+    for (var i = 0; i < qNames.length; i++) {
+      var radios   = form[qNames[i]];
+      var selected = -1;
+      for (var j = 0; j < radios.length; j++) { if (radios[j].checked) selected = j; }
+      var ok  = (selected === correct[i]);
+      var cls = ok ? 'q-correct' : 'q-wrong';
+      html += '<div class="q-result ' + cls + '"><strong>'
+            + (ok ? '&#10003;' : '&#10007;') + ' Question ' + (i+1) + '</strong><br>'
+            + form['Q'+(i+1)].value + '<br><em>Correct answer: '
+            + form['A'+(i+1)].value + '</em></div><hr>';
+    }
+    html += '<button onclick="document.getElementById(\'quiz-modal\').style.display=\'none\'">Close</button>';
+    document.getElementById('quiz-modal-inner').innerHTML = html;
+    document.getElementById('quiz-modal').style.display = 'block';
+  }
+</script>
+
+  <div style="text-align:center">
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter4/Title.gif" alt="Chapter 4: Links"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          Goals of this Chapter
+         </b>
+        
+        <p>
+        After completing this chapter you should be able to insert various kinds of hyperlinks into your page.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Chapter Sections
+         </b>
+        
+        <p> 
+        The sections of Chapter Four are as follows:
+        <p>
+        <ul> 
+         <li><a href="#Section1">Section 4.1: What Are Links?</a>
+         <li><a href="#Section2">Section 4.2: Types of Links</a>
+         <li><a href="#Section3">Section 4.3: The &lt;A&gt; Tag</a>
+         <li><a href="#Section4">Section 4.4: Anchors</a>
+         <li><a href="#Section5">Section 4.5: Quick Quiz</a>
+        </ul>
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section1"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter4/Section1.gif" alt="Section 4.1: What Are Links?"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Links make the HTML language different from any other kind of document. Links allow the site user to get from one place to another on the web. Using links in your page will allow you to direct users from one page to another.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section2"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter4/Section2.gif" alt="Section 4.2: Types of Links"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        There are two main types of links, text links and graphical links. Text links consist of a word or phrase that, when clicked on, takes the user to a different page or web site. Graphical links do the same when a user clicks on the selected image.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="ATag"></a>
+   <a name="Section3"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter4/Section3.gif" alt="Section 4.3: The <A> Tag"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The &lt;A&gt; tag is used to signify and define links. The following code is an example of a local link.
+        <p>
+        
+         <pre>&lt;A HREF="Page.html"&gt;
+	Link...
+&lt;/A&gt;</pre>
+        
+        <p>
+        Looking at the code above, you should notice the attribute HREF. This attribute tells the browser where to take the user when the link is clicked on, in this case, Page.html. The result of the above code follows.
+        <p>
+        <a href="Page.html">
+         Link...
+        </a>
+        <p>
+        Please consider the following code, which demonstrates a graphical link.
+        <p>
+        
+         <pre>&lt;A HREF="Page.html"&gt;
+	&lt;IMG SRC="images/Button.gif"&gt;
+&lt;/A&gt;</pre>
+        
+        <p>
+        This is how the actual link will look.
+        <p>
+        <a href="Page.html">
+         <img src="../media/examples/Button.gif">
+        </a>
+        <p>
+        To get rid of the border around the image, just add in the &lt;IMG&gt; tag. This attribute will turn off the border.
+        <p>
+        <a href="Page.html">
+         <img src="../media/examples/Button.gif">
+        </a>
+        <p>
+        If you want to link to a page somewhere else on the Internet, use the following format.
+        <p>
+         Netscape Site
+        </a>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section4"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter4/Section4.gif" alt="Section 4.4: Anchors"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Anchors allow your links to be even more specific in terms of their location. Anchors allow the user to jump to a specific spot in a web page. The following code should be inserted wherever you wish to directly jump.
+        <p>
+        
+         <pre>&lt;A NAME="Link"&gt;&lt;/A&gt;</pre>
+        
+        <p>
+        Place the following code in the spot that you want the link to be.
+        <p>
+        
+         <pre>&lt;A HREF="#Link"&gt;
+	Link...
+&lt;/A&gt;</pre>
+        
+        <p>
+        If you are linking to a specific spot on another page, use this code.
+        <p>
+        
+         <pre>&lt;A HREF="Page.html#Link"&gt;
+	Link...
+&lt;/A&gt;</pre>
+        
+        <p>
+        Please note that the word Link in the example can be substituted with any other word, as long as the same word is used consistently.
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section5"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter4/Section5.gif" alt="Section 4.5: Quick Quiz"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        <form method="" action="">
+         Try to answer the following questions without looking back at the chapter.
+         <p>
+         <hr>
+         <p> 
+         Question 1: What are the two main types of links?
+         <input type="HIDDEN" name="Q1" value="What are the two main types of links?">
+         <input type="HIDDEN" name="A1" value="Graphical and text.">
+         <p>
+         <input type="radio" name="one" onclick="0" value="1">Graphical and anchor.
+         <br>
+         <input type="radio" name="one" onclick="0" value="2">Anchor and text.
+         <br>
+         <input type="radio" name="one" onclick="0" value="3">Graphical and text.
+         <p>
+         <hr>
+         <p> 
+         Question 2: When using a graphical link, what is added to remove the border?
+         <input type="HIDDEN" name="Q2" value="When using a graphical link, what is added to remove the border?">
+         <input type="HIDDEN" name="A2" value="The attribute.">
+         <p>
+         <input type="radio" name="two" onclick="0" value="1">The NOBORDER flag.
+         <br>
+         <input type="radio" name="two" onclick="0" value="2">The IMGBORDER=0 attribute.
+         <br>
+         <input type="radio" name="two" onclick="0" value="3">The attribute.
+         <p>
+         <hr>
+         <p> 
+         Question 3: Why is an anchor used?
+         <input type="HIDDEN" name="Q3" value="Why is an anchor used?">
+         <input type="HIDDEN" name="A3" value="To link to a specific area on a page.">
+         <p>
+         <input type="radio" name="three" onclick="0" value="1">To link to a specific page.
+         <br>
+         <input type="radio" name="three" onclick="0" value="2">To link to a specific area on a page.
+         <br>
+         <input type="radio" name="three" onclick="0" value="3">To display an image as a link.
+         <p>
+         <hr>
+         <p> 
+         Question 4: What tag is used to insert a link?
+         <input type="HIDDEN" name="Q4" value="What tag is used to insert a link?">
+         <input type="HIDDEN" name="A4" value="The A tag.">
+         <p>
+         <input type="radio" name="four" onclick="0" value="1">The &lt;ANCHOR&gt; tag.
+         <br>
+         <input type="radio" name="four" onclick="0" value="2">The &lt;LINK&gt; tag.
+         <br>
+         <input type="radio" name="four" onclick="0" value="3">The &lt;A&gt; tag.
+         <p>
+         <hr>
+         <p> 
+         Question 5: Which piece of code is correct?
+         <input type="HIDDEN" name="Q5" value="Which piece of code is correct?">
+         <input type="HIDDEN" name="A5" value="A HREF='Page.html'">
+         <p>
+         <input type="radio" name="five" onclick="0" value="1">&lt;A LINK="Page.html"&gt;
+         <br>
+         <input type="radio" name="five" onclick="0" value="2">&lt;A LINK="Page"&gt;
+         <br>
+         <input type="radio" name="five" onclick="0" value="3">&lt;A HREF="Page.html"&gt;
+         <p>
+         <hr>
+         <p> 
+         Now that you have completed the Quick Quiz, please press the Submit button to see your results. If you would like to restart the Quick Quiz, press the Clear button. If nothing happens when the Submit button is pressed, your browser does not support JavaScript. In this case, you should click <a href="Answers4.html">here</a> for the answers.
+         <p>
+         <input type="BUTTON" value="Submit" onclick="checkQuiz(this.form)">
+         <input type="RESET" value="Clear">
+        </form>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Please click the Next Chapter button below to advance to the next chapter.
+       <blockquote>
+       <div class="spacer-15"></div>
+       <div style="text-align:center">
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+         <tr>
+          <td>
+           <a href="Chapter5.html">
+            <img src="../media/buttons/NextChapter.gif" alt="Next Chapter"></a></td>
+         </tr>
+        </table>
+       </div>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table> 
+ </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

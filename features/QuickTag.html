@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Tag</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+
+  <div style="text-align:center">
+   <img src="../media/headers/Features.jpg" alt="Features">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/QuickTag.gif" alt="Quick Tag"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          About Quick Tag
+         </b>
+        
+        <p>
+        The Quick Tag page is a very useful resource on this site. It provides  a quick index of HTML tags that are taught in this tutorial. They are listed in alphabetical order for easy finding. Simply click on the tag you want more information about, and you will be taken to a section in the tutorial that outlines the tag. Press the back button on your browser to return to the previous page.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter4.html#ATag">
+           &lt;A&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines anchors and links.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#BTag">
+           &lt;B&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag will make included text bold.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#BASEFONTTag">
+           &lt;BASEFONT&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines the default font size.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#BLINKTag">
+           &lt;BLINK&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag will make included text blink.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter1.html#BODYTag">
+           &lt;BODY&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines the content of an HTML document.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#BRTag">
+           &lt;BR&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag inserts a new line into the document.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter6.html#CAPTIONTag">
+           &lt;CAPTION&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag will insert a table caption.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#CENTERTag">
+           &lt;CENTER&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag will center included text and other objects.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#FONTTag">
+           &lt;FONT&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag sets various font and text characteristics.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter8.html#FORMTag">
+           &lt;FORM&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines an online form.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter7.html#FRAMETag">
+           &lt;FRAME&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines a specific frame.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter7.html#FRAMESETTag">
+           &lt;FRAMESET&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines the presence of frames.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter1.html#HEADTag">
+           &lt;HEAD&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines the head section of an HTML document.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#HRTag">
+           &lt;HR&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag inserts a line or horizontal rule.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter1.html#HTMLTag">
+           &lt;HTML&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines an HTML document.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#ITag">
+           &lt;I&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag will make included text italic.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter3.html#IMGTag">
+           &lt;IMG&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines an image.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter8.html#INPUTTag">
+           &lt;INPUT&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag inserts an input field into the document.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#LITag">
+           &lt;LI&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines a list item.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter7.html#NOFRAMESTag">
+           &lt;NOFRAMES&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag specifies alternative content for a user with a no-frames browser.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#OLTag">
+           &lt;OL&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines an ordered list.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter8.html#OPTIONTag">
+           &lt;OPTION&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines a selection in a drop down or scrolling menu.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#PTag">
+           &lt;P&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag skips a line in the document.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter8.html#SELECTTag">
+           &lt;SELECT&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines a pull down or scrolling menu.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#SPACERTag">
+           &lt;SPACER&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag inserts a defined number of blank pixels.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#STRIKETag">
+           &lt;STRIKE&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag will strike out the included text.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter6.html#TABLETag">
+           &lt;TABLE&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines a table.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter6.html#TDTag">
+           &lt;TD&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines a table cell.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter8.html#TEXTAREATag">
+           &lt;TEXTAREA&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines a text area.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter6.html#THTag">
+           &lt;TH&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines a header table cell.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter1.html#TITLETag">
+           &lt;TITLE&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines the title of a document.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter6.html#TRTag">
+           &lt;TR&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines a table row.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#UTag">
+           &lt;U&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag will underline the included text.
+        <p>
+        <hr>
+        <p> 
+        
+         <b>
+          <a href="../chapters/Chapter2.html#ULTag">
+           &lt;UL&gt;
+          </a>
+         </b>
+        
+        <p>
+        This tag defines an unordered list.
+        </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

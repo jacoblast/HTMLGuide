@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5: Browser Generated Colors</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    /* Header banner and nav bar: centered above content */
+    .page-center > div > img,
+    .page-center > img {
+      margin: 0 auto;
+    }
+    /* text-align:center divs inside page-center: treat as flex column too */
+    .page-center > div[style*="text-align"] {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Tables inside text-align:center divs (converted from <center>) must use margin auto */
+    div[style*="text-align:center"] > table,
+    div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    /* Button tables centered within td cells */
+    td > div[style*="text-align:center"] > table,
+    td > div[style*="text-align: center"] > table {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Lists inside table cells: normal block flow, bullets aligned with text */
+    td ul, td ol {
+      margin-left: 1.5em;
+      padding-left: 0.5em;
+      text-align: left;
+    }
+    td li {
+      text-align: left;
+    }
+  
+pre { text-align: left; }
+</style>
+</head>
+<body>
+<div class="page-center">
+<script>
+  function checkQuiz(form) {
+    var qNames  = ["one", "two", "three", "four", "five"];
+    var correct = [0, 1, 2, 2, 2];
+    var html = '<h2>Quick Quiz Results</h2>'
+      + '<p>Green = correct answer, red = incorrect.</p><hr>';
+    for (var i = 0; i < qNames.length; i++) {
+      var radios   = form[qNames[i]];
+      var selected = -1;
+      for (var j = 0; j < radios.length; j++) { if (radios[j].checked) selected = j; }
+      var ok  = (selected === correct[i]);
+      var cls = ok ? 'q-correct' : 'q-wrong';
+      html += '<div class="q-result ' + cls + '"><strong>'
+            + (ok ? '&#10003;' : '&#10007;') + ' Question ' + (i+1) + '</strong><br>'
+            + form['Q'+(i+1)].value + '<br><em>Correct answer: '
+            + form['A'+(i+1)].value + '</em></div><hr>';
+    }
+    html += '<button onclick="document.getElementById(\'quiz-modal\').style.display=\'none\'">Close</button>';
+    document.getElementById('quiz-modal-inner').innerHTML = html;
+    document.getElementById('quiz-modal').style.display = 'block';
+  }
+</script>
+
+  <div style="text-align:center">
+   <img src="../media/headers/Tutorial.jpg" alt="Tutorial">
+   <img src="../media/NavigationBar.jpg" usemap="#NavigationBar" alt="Navigation Bar">
+   <map name="NavigationBar">
+    <area shape="circle" coords="59,50,23" href="../HTMLGuideHome.html" alt="Home">
+    <area shape="circle" coords="122,51,22" href="../NewUsers.html" alt="New Users">
+    <area shape="circle" coords="186,50,23" href="../ReturningUsers.html" alt="Returning Users">
+    <area shape="circle" coords="250,51,23" href="../TableOfContents.html" alt="Tutorial">
+    <area shape="circle" coords="315,50,23" href="../Features.html" alt="Features">
+    <area shape="circle" coords="377,50,23" href="../SiteMap.html" alt="Site Map">
+   </map>
+   <div class="spacer-25"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter5/Title.gif" alt="Chapter 5: Browser Generated Colors"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        
+         <b>
+          Goals of this Chapter
+         </b>
+        
+        <p>
+        After completing this chapter, you should be able to set background, text and link colors, along with gaining an understanding of hex triplets.
+        <p>
+        <hr>
+        <p>
+        
+         <b>
+          Chapter Sections
+         </b>
+        
+        <p> 
+        The sections of Chapter Five are as follows:
+        <p>
+        <ul> 
+         <li><a href="#Section1">Section 5.1: Hex Triplets</a>
+         <li><a href="#Section2">Section 5.2: Safe Colors</a>
+         <li><a href="#Section3">Section 5.3: Colors and Tags</a>
+         <li><a href="#Section4">Section 5.4: Quick Quiz</a>
+        </ul>
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section1"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter5/Section1.gif" alt="Section 5.1: Hex Triplets"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Hex triplets will give you the opportunity to change the background, text, and link colors of your web page. They consist of pieces of code that define aspects of colors. A hex triplet has three parts consisting of hex values. Hex numbers consist of six extra characters besides the usual ten. Notice there are 16 digits, 0 being the lowest, F being the greatest.
+        <p>
+        
+         0 1 2 3 4 5 6 7 8 9 A B C D E F
+        
+        <p>
+        A hex value consists of any two digits. A few examples out of many hex values are 00, 36, 8D, 92, CE, and FF. A hex value signifies an amount of either red, green, or blue in a desired color. A hex triplet consists of three hex values. The first being the amount of red, the second, green, and the third, blue. There is always a number sign, #, at the beginning of a hex triplet.
+        <p>
+        For example, #23C7DA is a valid hex triplet. The amount of red is 23, the amount of green is C7, and the amount of blue is DA. This will produce a rather intense blue color. A few more examples follow.
+        <p>
+        <table cellspacing="10" cellpadding="1">
+         <tr>
+          <td style="background-color:#FFAAAA">
+           <img src="../media/Blank.gif"></td>
+          <td>
+           
+            #FFAAAA
+           
+          </td>
+         </tr>
+         <tr>
+          <td style="background-color:#FFCCAA">
+           <img src="../media/Blank.gif"></td>
+          <td>
+           
+            #FFCCAA
+           
+          </td>
+         </tr>
+         <tr>
+          <td style="background-color:#FFFFAA">
+           <img src="../media/Blank.gif"></td>
+          <td>
+           
+            #FFFFAA
+           
+          </td>
+         </tr>
+         <tr>
+          <td style="background-color:#AAFFAA">
+           <img src="../media/Blank.gif"></td>
+          <td>
+           
+            #AAFFAA
+           
+          </td>
+         </tr>
+         <tr>
+          <td style="background-color:#AAAAFF">
+           <img src="../media/Blank.gif"></td>
+          <td>
+           
+            #AAAAFF
+           
+          </td>
+         </tr>
+         <tr>
+          <td style="background-color:#FFAAFF">
+           <img src="../media/Blank.gif"></td>
+          <td>
+           
+            #FFAAFF
+           
+          </td>
+         </tr>
+        </table>
+       </blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section2"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter5/Section2.gif" alt="Section 5.2: Safe Colors"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Monitors able to display only 256 colors will not be able to display the color #A7EC31 the same way that other, more advanced monitors might. Lower end monitors display it as the color #99FF33, which is a bit different. This is because the browser will find the closest match to the original color; it will not dither the background.
+        <p>
+        That is why it is a good idea to use safe colors. These colors will look perfect on anyone's monitor. The safe hex values are 00, 33, 66, 99, CC, and FF. You can use any combination of three of these to form a safe hex triplet color.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section3"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter5/Section3.gif" alt="Section 5.3: Colors and Tags"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The following paragraphs are a few examples of how hex triplets can be used in tags.
+        <p>
+        These attributes can be used in the &lt;BODY&gt; tag. The BGCOLOR attribute defines the background color of the document, the TEXT attribute defines the default text color throughout the document, the LINK attribute defines the link color throughout the document, the ALINK attribute defines the active link color throughout the document, and the VLINK attribute defines the visited link color throughout the document.
+        <p>
+        The &lt;FONT&gt; tag also has an attribute COLOR which was mentioned earlier in chapter 2. This attribute defines the color of the included text within the &lt;FONT&gt; tag. The COLOR attribute overrides the TEXT attribute located in the &lt;BODY&gt; tag.
+        <p>
+        There are more situations where hex triplets can be used, but those will be explained when the topics are introduced.
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <a name="Section4"></a>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/chapter5/Section4.gif" alt="Section 5.4: Quick Quiz"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        <form>
+         Try to answer the following questions without looking back at the chapter.
+         <p>
+         <hr>
+         <p> 
+         Question 1: How many hex values does a hex triplet consist of?
+         <input type="HIDDEN" name="Q1" value="How many hex values does a hex triplet consist of?">
+         <input type="HIDDEN" name="A1" value="Three hex values.">
+         <p>
+         <input type="radio" name="one" onclick="0" value="1">Three hex values.
+         <br>
+         <input type="radio" name="one" onclick="0" value="2">Six hex values.
+         <br>
+         <input type="radio" name="one" onclick="0" value="3">Twelve hex values.
+         <p>
+         <hr>
+         <p> 
+         Question 2: How many characters does a hex triplet consist of?
+         <input type="HIDDEN" name="Q2" value="How many characters does a hex triplet consist of?">
+         <input type="HIDDEN" name="A2" value="Six characters.">
+         <p>
+         <input type="radio" name="two" onclick="0" value="1">Three characters.
+         <br>
+         <input type="radio" name="two" onclick="0" value="2">Six characters.
+         <br>
+         <input type="radio" name="two" onclick="0" value="3">Twelve characters.
+         <p>
+         <hr>
+         <p> 
+         Question 3: What color is represented by #AAAAFF?
+         <input type="HIDDEN" name="Q3" value="What color is represented by #AAAAFF?">
+         <input type="HIDDEN" name="A3" value="Light blue.">
+         <p>
+         <input type="radio" name="three" onclick="0" value="1">Dark blue.
+         <br>
+         <input type="radio" name="three" onclick="0" value="2">Bright red.
+         <br>
+         <input type="radio" name="three" onclick="0" value="3">Light blue.
+         <p>
+         <hr>
+         <p> 
+         Question 4: What are two examples of tags that can incorporate hex triplets?
+         <input type="HIDDEN" name="Q4" value="What are two examples of tags that can incorporate hex triplets?">
+         <input type="HIDDEN" name="A4" value="The FONT and BODY tags.">
+         <p>
+         <input type="radio" name="four" onclick="0" value="1">The &lt;BODY&gt; and &lt;HEAD&gt; tags.
+         <br>
+         <input type="radio" name="four" onclick="0" value="2">The &lt;HEAD&gt; and &lt;FONT&gt; tags.
+         <br>
+         <input type="radio" name="four" onclick="0" value="3">The &lt;FONT&gt; and &lt;BODY&gt; tags.
+         <p>
+         <hr>
+         <p> 
+         Question 5: Which hex triplet represents the color black?
+         <input type="HIDDEN" name="Q5" value="Which hex triplet represents the color black?">
+         <input type="HIDDEN" name="A5" value="The #000000 hex triplet.">
+         <p>
+         <input type="radio" name="five" onclick="0" value="1">The #FFFFFF hex triplet.
+         <br>
+         <input type="radio" name="five" onclick="0" value="2">The #AAAAAA hex triplet.
+         <br>
+         <input type="radio" name="five" onclick="0" value="3">The #000000 hex triplet.
+         <p>
+         <hr>
+         <p> 
+         Now that you have completed the Quick Quiz, please press the Submit button to see your results. If you would like to restart the Quick Quiz, press the Clear button. If nothing happens when the Submit button is pressed, your browser does not support JavaScript. In this case, you should click <a href="Answers5.html">here</a> for the answers.
+         <p>
+         <input type="BUTTON" value="Submit" onclick="checkQuiz(this.form)">
+         <input type="RESET" value="Clear">
+        </form>
+       <blockquote>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/ExamplePage.gif" alt="Example Page"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        The Example button below will take you to an example page. This mini site demonstrates all the concepts learned in the first five chapters. This site is designed to be a social studies class home page. Please look through it to see how all the aspects of HTML are brought together.
+        <p>
+        We encourage you to view the document code by selecting Document Source from the View menu. Keep in mind that this is not a real site and we have kept it very simple in order to show the HTML techniques as well as possible.
+       <blockquote>
+       <div class="spacer-15"></div>
+       <div style="text-align:center">
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+         <tr>
+          <td>
+           <a href="../examples/example1/index.html" target="_blank">
+            <img src="../media/buttons/Example.gif" alt="Example"></a></td>
+         </tr>
+        </table>
+       </div>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+   <div class="spacer-35"></div>
+   <table width="562" border="1" cellspacing="0" cellpadding="0">
+    <tr>
+     <td>
+      <img src="../media/bars/ContinueTheTutorial.gif" alt="Continue the Tutorial"></td>
+    </tr>
+    <tr>
+     <td class="dark">
+      
+       <div class="spacer-35"></div>
+       <blockquote>
+        Please click the Next Chapter button below to advance to the next chapter.
+       <blockquote>
+       <div class="spacer-15"></div>
+       <div style="text-align:center">
+        <table width="215" border="1" cellspacing="0" cellpadding="0">
+         <tr>
+          <td>
+           <a href="Chapter6.html">
+            <img src="../media/buttons/NextChapter.gif" alt="Next Chapter"></a></td>
+         </tr>
+        </table>
+       </div>
+       <div class="spacer-25"></div>
+      
+     </td>
+    </tr>
+   </table>
+  </div>
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>

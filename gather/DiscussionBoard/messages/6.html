@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Re: What is DOCTYPE?</title>
+  <style>
+    body {
+      background-color: #000000;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 20px 0;
+    }
+    a:link, a:visited { color: #AAAAFF; }
+    a:active           { color: #AAAAAA; }
+    .page-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    table { border-color: #888; }
+    td.dark     { background-color: #223344; padding: 15px 0 25px; }
+    td.sub-cell { background-color: #334455; padding: 35px 0; }
+    hr {
+      border: none;
+      border-top: 1px solid #CCCCFF;
+      margin: 8px 0;
+    }
+    img { display: block; }
+    blockquote { margin: 0 40px; }
+    .section-title { font-size: 16px; font-weight: bold; }
+    pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 13px;
+      color: #FFBBBB;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .spacer-15 { height: 15px; }
+    .spacer-25 { height: 25px; }
+    .spacer-35 { height: 35px; }
+    /* Quiz results modal */
+    #quiz-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 9999;
+      overflow-y: auto;
+    }
+    #quiz-modal-inner {
+      width: 520px;
+      margin: 40px auto;
+      background: #223344;
+      border: 1px solid #888;
+      padding: 24px 32px;
+      color: #CCCCFF;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    #quiz-modal-inner h2 { font-size: 16px; margin: 0 0 12px; }
+    .q-result { margin: 12px 0; }
+    .q-correct { color: #88ff88; }
+    .q-wrong   { color: #ff8888; }
+    #quiz-modal-inner button {
+      margin-top: 16px;
+      background: #334455;
+      color: #CCCCFF;
+      border: 1px solid #888;
+      padding: 6px 18px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<div class="page-center">
+
+ <script type="text/javascript" src=""></script></script>
+  <h1>Re: What is DOCTYPE?</h1>
+  <p>
+  <b>[ <a href="#followups">Follow Ups</a> ] [ <a href="#postfp">Post Followup</a> ] [ <a href="../index.html">HTML Discussion</a> ] [ <a href="../faq.html">FAQ</a> ]</b>
+<p>
+Posted by   <a href="https://web.archive.org/web/20130712160449/mailto:mgilbert@oit.umass.edu">Michael Gilbert</a> on August 03, 1997 at 11:54:32:<p>
+  In Reply to: <a href="5.html">What is DOCTYPE?</a> posted by   Dan on August 03, 1997 at 11:32:46:<p>
+: If anyone has information about DOCTYPE, please reply to this post. I've heard it mentioned, but I don't know what it is. Thanks.<p>Every HTML document should begin with a special <!DOCTYPE...> statement, which identifies the file as HTML, and identifies the  "dialect" of HTML which is being used. When you omit this statement, a well-behaving HTML browser will assume HTML 2: <p>When HTML (levels 0, 1, and 2) is being used, without any popular browser extensions such as those from Netscape, then you would use:<p>           <!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN"><p>It you are using the Netscape extensions to HTML, you'll want to begin your HTML file with the following statement. Since the Netscape folks have never provided an SGML DTD for their extensions, this one has been reverse-engineered, and might not yet include all of the 2.0 beta features.<p>           <!DOCTYPE HTML PUBLIC "-//Netscape Comm. Corp.//DTD HTML//EN"><p>See this link for a more complete expalnation:<p>            http://www.alpes-net.fr/~julienb/what10.html<p>
+<p>
+<ul><li><a href="https://web.archive.org/web/20130712160449/http://www.alpes-net.fr/~julienb/what10.html">Validating HTML</a></ul>
+  <p>
+  <a name="followups"><b>Follow Ups:</b></a><br>
+<ul><!--insert: 6-->
+</ul><!--end: 6-->
+<p>
+<a name="postfp"><b>Post a Followup</b></a><p>
+<form method="POST" action="/web/20130712160449/http://library.thinkquest.org/10127/cgi-bin/wwwboard.cgi">
+<input type="hidden" name="followup" value="5,6">
+<input type="HIDDEN" name="origname" value="Michael Gilbert">
+<input type="HIDDEN" name="origemail" value="mgilbert@oit.umass.edu">
+<input type="HIDDEN" name="origsubject" value="Re: What is DOCTYPE?">
+<input type="HIDDEN" name="origdate" value="August 03, 1997 at 11:54:32">
+Name:<p><input type="TEXT" name="name" size="50"><p>
+E-Mail:<p><input type="TEXT" name="email" size="50"><p>
+Subject:<p><input type="TEXT" name="subject" value="Re: What is DOCTYPE?" size="50"><p>
+Comments:<p>
+<textarea cols="55" rows="10" name="body" wrap="VIRTUAL">
+: : If anyone has information about DOCTYPE, please reply to this post. I've heard it mentioned, but I don't know what it is. Thanks.
+
+: Every HTML document should begin with a special &lt;!DOCTYPE...&gt; statement, which identifies the file as HTML, and identifies the  &quot;dialect&quot; of HTML which is being used. When you omit this statement, a well-behaving HTML browser will assume HTML 2: 
+
+: When HTML (levels 0, 1, and 2) is being used, without any popular browser extensions such as those from Netscape, then you would use:
+
+:            &lt;!DOCTYPE HTML PUBLIC &quot;-//IETF//DTD HTML 2.0//EN&quot;&gt;
+
+: It you are using the Netscape extensions to HTML, you'll want to begin your HTML file with the following statement. Since the Netscape folks have never provided an SGML DTD for their extensions, this one has been reverse-engineered, and might not yet include all of the 2.0 beta features.
+
+:            &lt;!DOCTYPE HTML PUBLIC &quot;-//Netscape Comm. Corp.//DTD HTML//EN&quot;&gt;
+
+: See this link for a more complete expalnation:
+
+:             http://www.alpes-net.fr/~julienb/what10.html
+
+</textarea>
+<p>
+Optional Link URL:<p><input type="TEXT" name="url" size="50"><p>
+Link Title:<p><input type="TEXT" name="url_title" size="50"><p>
+Optional Image URL:<p><input type="TEXT" name="img" size="50"><p>
+<input type="SUBMIT" value="Submit Follow Up"> <input type="RESET">
+<p>
+<b>[ <a href="#followups">Follow Ups</a> ] [ <a href="#postfp">Post Followup</a> ] [ <a href="../index.html">HTML Discussion</a> ] [ <a href="../faq.html">FAQ</a> ]</b>
+
+</div>
+
+<div id="quiz-modal" onclick="if(event.target===this)this.style.display='none'">
+  <div id="quiz-modal-inner"></div>
+</div>
+</body>
+</html>
